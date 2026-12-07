@@ -228,8 +228,8 @@ html:not([data-theme="dark"]) .page--case-2027 .safari-chrome-bg {
   margin: 0;
   font-family: var(--font-2);
   font-weight: 500;
-  font-size: var(--font-size-text-primary);
-  line-height: var(--line-height-text-primary);
+  font-size: calc(var(--font-size-text-primary) * 1.5);
+  line-height: 1.3;
   letter-spacing: var(--letter-spacing-text-primary);
   color: var(--text-neutral-primary);
   text-wrap: balance;
@@ -300,43 +300,55 @@ html:not([data-theme="dark"]) .page--case-2027 .safari-chrome-bg {
   color: var(--text-neutral-primary);
 }
 
-/* Impact: one box, cells split by the site's 1px divider */
+/* Description and Impact: each ends with a divider that touches the column edges */
+.case-2027__block {
+  width: auto;
+  margin: 0 calc(-1 * var(--story-pad-right, 0rem)) 0 calc(-1 * var(--story-pad-left, 0rem));
+  padding: 0 var(--story-pad-right, 0rem) 2rem var(--story-pad-left, 0rem);
+  border-bottom: 0.0625rem solid var(--home-feed-divider);
+}
+
+/* Impact, as in Figma Web '27: heading, 32px gap, metric rows */
+#impact {
+  gap: 2rem;
+}
+
 .case-2027__impact {
   display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
   margin: 0;
   padding: 0;
   list-style: none;
-  border: 0.0625rem solid var(--home-feed-divider);
 }
 
 .case-2027__impact-item {
-  flex: 1 1 0;
-  min-width: 0;
-  padding: 1rem;
-}
-
-.case-2027__impact-item + .case-2027__impact-item {
-  border-left: 0.0625rem solid var(--home-feed-divider);
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
 }
 
 .case-2027__impact-value {
-  margin: 0 0 0.5rem;
-  font-family: var(--font-heading);
-  font-weight: 900;
-  font-size: 2.5rem;
-  line-height: 1;
+  flex: 0 0 9.875rem;
+  margin: 0;
+  font-family: "Drafty Hand Filled", var(--font-heading); /* the hand font has no arrow */
+  font-weight: 400;
+  font-size: 3rem;
+  line-height: 1.32;
   color: var(--text-neutral-primary);
   white-space: nowrap;
 }
 
 .case-2027__impact-label {
+  flex: 1 1 auto;
+  min-width: 0;
   margin: 0;
   font-family: var(--font-2);
-  font-weight: 500;
-  font-size: var(--font-size-text-caption);
-  line-height: var(--line-height-text-caption);
-  letter-spacing: var(--letter-spacing-text-caption);
+  font-weight: 400;
+  font-size: 1.125rem;
+  line-height: 1.4;
   color: var(--text-neutral-primary);
+  text-wrap: balance;
 }
 
 .case-2027__rows {
@@ -746,7 +758,8 @@ video.case-2027__cover-media {
   }
 
   .case-2027__story {
-    padding-left: 1.5rem;
+    --story-pad-left: 1.5rem;
+    padding-left: var(--story-pad-left);
   }
 
   /* Cover behaves as on desktop: it closes into the header, and the name + role and
@@ -872,6 +885,8 @@ video.case-2027__cover-media {
   }
 
   .case-2027__story {
+    --story-pad-left: 1rem;
+    --story-pad-right: 1rem;
     padding: 2.5rem 1rem;
     border-right: 0.0625rem solid var(--home-feed-divider);
     border-bottom: 0;

@@ -675,7 +675,7 @@
     }
 
     return (
-      '<section class="case-2027__section reveal" id="impact">' +
+      '<section class="case-2027__section case-2027__block reveal" id="impact">' +
       '<h2 class="case-2027__section-title">Impact</h2>' +
       '<ul class="case-2027__impact">' +
       items
@@ -1095,14 +1095,16 @@
       escapeHtml(hero.title || meta.title || "") +
       "</h1>" +
       tagsHtml +
-      "</div>" +
-      '<p class="case-2027__description">' +
-      escapeHtml(hero.description || "") +
-      "</p></div></div>" +
+      "</div></div></div>" +
       metaHtml +
       behanceLinkHtml(meta.behance) +
       "</div>" +
       '<div class="case-2027__story">' +
+      (hero.description
+        ? '<div class="case-2027__block reveal"><p class="case-2027__description">' +
+          escapeHtml(hero.description) +
+          "</p></div>"
+        : "") +
       storySections +
       "</div>" +
       renderRail(meta) +
