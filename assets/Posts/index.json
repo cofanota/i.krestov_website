@@ -1,0 +1,32 @@
+[
+  {
+    "slug": "metrics",
+    "file": "Metrics",
+    "hashtags": ["#Product", "#Metrics", "#Users"]
+  },
+  {
+    "slug": "challenge",
+    "file": "Challenge",
+    "hashtags": ["#AI", "#Craft", "#Build"]
+  },
+  {
+    "slug": "sketching",
+    "file": "Sketching",
+    "hashtags": ["#Design", "#Ideation", "#Figma"]
+  },
+  {
+    "slug": "user-flows",
+    "file": "User Flows",
+    "hashtags": ["#UX", "#Product", "#MVP"]
+  },
+  {
+    "slug": "learning",
+    "file": "Learning",
+    "hashtags": ["#AI", "#Learning", "#Craft"]
+  },
+  {
+    "slug": "tokens",
+    "file": "Tokens",
+    "hashtags": ["#DesignSystems", "#Tokens", "#Figma"]
+  }
+]

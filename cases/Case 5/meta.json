@@ -5,129 +5,71 @@
   "layout": "split",
   "list": {
     "title": "Sayme",
-    "description": "video presents from talents",
+    "description": "Personalized video gifts from creators",
     "tags": ["B2C", "Identity", "App", "0 → 1"]
   },
   "hero": {
     "cover": "/cases/Case%205/cover.png",
+    "coverWidths": [1200, 2000, 2800],
     "title": "Sayme",
-    "description": "Sayme connects talents with their fans on a single platform, where users can ask a talent of their choice to record a personalized video gift",
+    "description": "Sayme is a marketplace where fans order a personalized video gift from a creator they choose. It had to be cheap to produce and still feel cool. I designed it solo in three months.",
     "labels": ["B2C", "Identity", "App", "0 → 1"]
   },
   "meta": {
     "role": "Individual contributor",
     "scope": "Discovery → User flow map → Brand Guidelines → Flows creation",
     "team": "Solo designer",
-    "duration": "Solo designer"
-  },
-  "story": {
-    "title": "Story",
-    "parts": [
-      {
-        "label": "Discovery",
-        "text": "Clients could find the right talent and see the price, delivery time, and expected result before ordering. Video profiles and a short flow kept that path simple."
-      },
-      {
-        "label": "Creator workflow",
-        "text": "Talents handled incoming requests, recording, delivery, and earnings in one workspace, from the first task through client review."
-      },
-      {
-        "label": "Two apps",
-        "text": "Separate client and talent experiences shared navigation, patterns, and a compact component system built for React Native."
-      }
-    ]
+    "duration": "3 months to a launch-ready version"
   },
   "sections": [
     {
-      "id": "shared-architecture",
-      "menuLabel": "Shared Architecture for Two Apps",
-      "title": "Shared Architecture for Two Apps",
-      "beats": [
-        {
-          "label": "Problem",
-          "text": "The MVP required separate client and talent experiences while keeping design and development effort manageable."
-        },
-        {
-          "label": "Research",
-          "text": "We compared both user journeys and identified shared navigation, interface patterns, and reusable components."
-        },
-        {
-          "label": "Iterations",
-          "text": "We created a compact component system and cross-platform architecture optimized for React Native."
-        },
-        {
-          "label": "Outcome",
-          "text": "Two distinct experiences built from one consistent foundation, reducing complexity and making the product easier to scale."
-        }
-      ],
-      "media": {
-        "type": "phone",
-        "images": [
-          "/cases/Case%205/layout/shared-orders.png?v=20260925m",
-          "/cases/Case%205/layout/shared-talents.png?v=20260925m",
-          "/cases/Case%205/layout/shared-balance.png?v=20260925m"
-        ]
-      }
-    },
-    {
       "id": "discovery-to-order",
-      "menuLabel": "From Discovery to Order",
-      "title": "From Discovery to Order",
+      "menuLabel": "A short path from creator to order",
+      "title": "A short path from creator to order",
       "beats": [
-        {
-          "label": "Problem",
-          "text": "Clients needed to quickly find the right talent and understand the price, delivery time, and expected result without navigating a complex marketplace."
-        },
-        {
-          "label": "Research",
-          "text": "We mapped the key decision points in the customer journey and defined the minimum information required before placing an order."
-        },
-        {
-          "label": "Iterations",
-          "text": "We introduced video profile cards, tag-based recommendations, clear pricing, estimated delivery times, and a focused ordering flow."
-        },
-        {
-          "label": "Outcome",
-          "text": "A simple path from talent discovery to ordering a personalized video, without overbuilding the MVP with a complex content feed."
-        }
+        { "text": "Clients needed to find the right creator and know what to expect before ordering, without a complex marketplace. I mapped the key decisions and kept only what supports them: video profile cards, the price and estimated delivery time on the creator’s page, and one focused order flow." },
+        { "text": "The home feed suggests creators based on the client’s preferred tags. To keep the MVP lean, we deliberately avoided complex content feeds and relied on the first creators to bring organic traffic." }
       ],
       "media": {
         "type": "phone",
         "images": [
-          "/cases/Case%205/layout/discover-promo.png?v=20260925n",
-          "/cases/Case%205/layout/discover-record.png?v=20260925q",
-          "/cases/Case%205/layout/discover-empty.png?v=20260925n"
+          "/assets/images/tiles/sayme/discover-promo.png?v=shadow",
+          "/assets/images/tiles/sayme/discover-record.png?v=shadow",
+          "/assets/images/tiles/sayme/discover-empty.png?v=shadow"
         ]
       }
     },
     {
       "id": "creator-workflow",
-      "menuLabel": "End-to-End Creator Workflow",
-      "title": "End-to-End Creator Workflow",
+      "menuLabel": "The whole order in one workspace",
+      "title": "The whole order in one workspace",
       "beats": [
-        {
-          "label": "Problem",
-          "text": "Talents needed to manage incoming requests, record videos, deliver orders, and track earnings without switching between multiple tools."
-        },
-        {
-          "label": "Research",
-          "text": "We mapped the complete creator workflow and prioritized the actions required to fulfil an order quickly."
-        },
-        {
-          "label": "Iterations",
-          "text": "We designed a task-based dashboard, in-app video recording, client review, order management, ratings, and billing tools."
-        },
-        {
-          "label": "Outcome",
-          "text": "A single workspace where talents could complete the entire order cycle with minimal effort."
-        }
+        { "text": "Creators had to handle requests, recording, delivery and earnings without switching tools. I brought it all into one workspace, with a home feed built around client tasks and incoming orders." },
+        { "text": "Simple, unedited videos can be recorded right in the app, where pure black panels adjust the screen to fit the video format. Each task goes through client review, which adds to the creator’s rating. Rewards, ratings and reviews are in one place, along with basic analytics and billing." }
       ],
       "media": {
         "type": "phone",
         "images": [
-          "/cases/Case%205/layout/creator-login.png?v=20260925p",
-          "/cases/Case%205/layout/creator-profile.png?v=20260925p",
-          "/cases/Case%205/layout/creator-record.png?v=20260925p"
+          "/assets/images/tiles/sayme/creator-login.png?v=shadow",
+          "/assets/images/tiles/sayme/creator-profile.png?v=shadow",
+          "/assets/images/tiles/sayme/creator-record.png?v=shadow"
+        ]
+      }
+    },
+    {
+      "id": "shared-architecture",
+      "menuLabel": "Two apps from one set of components",
+      "title": "Two apps from one set of components",
+      "beats": [
+        { "text": "Clients and creators needed separate apps, but the budget was small. Together with the client, I decided to reuse as many components as possible in a cross-platform React Native product." },
+        { "text": "The challenge was not only to use few components, but also to find a flow architecture that works for both sides. I compared the two journeys and identified what they share, then built common navigation, patterns and a compact component system. Both apps stayed consistent and manageable to build." }
+      ],
+      "media": {
+        "type": "phone",
+        "images": [
+          "/assets/images/tiles/sayme/shared-orders.png?v=shadow",
+          "/assets/images/tiles/sayme/shared-talents.png?v=shadow",
+          "/assets/images/tiles/sayme/shared-balance.png?v=shadow"
         ]
       }
     }

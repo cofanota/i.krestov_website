@@ -11,6 +11,9 @@
     ".case-split__cover-video[data-src]",
     ".case-split__app-shot-img[data-src]",
     ".case-split__nav-shot-img[data-src]",
+    ".case-2027__rail-video[data-src]",
+    ".case-2027__cover-media[data-src]",
+    ".home-feed__video[data-src]",
   ].join(", ");
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

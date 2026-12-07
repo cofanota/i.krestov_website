@@ -1,38 +1,38 @@
-// Format: header fields below → sections [id] → beats Problem / Research / Iterations / Outcome
+// Format: header fields below → sections [id] → # title → one text, from problem to solution
 // Site reads meta.json; keep this file in sync when editing copy.
 // Do not add manual line breaks — browser wraps via text-wrap: pretty
 
-//description: Redesign of core customer-facing products for a large logistics platform
+//description: Sending a parcel worked differently on every platform. I led the redesign of a large logistics ecosystem for B2C and B2B users. The first changes went live in two months, and MAU doubled over two years.
 //tags: B2C,B2B,Logistics,App,Web
-//My role: Led the redesign of the service catalog and account ecosystem for a large logistics platform, covering both B2C and B2B users.
+//My role: Design lead for the service catalog and account ecosystem, B2C and B2B
 //scope: Discovery → User Flow Mapping → Concept Design → UX interviews → Target Flow Redesign → Metrics
 //team: 4 designers
-//duration: 2 months (Concept phase)
+//duration: 2 months to first release, then a 2-year rollout
 
 [service-discovery]
-# Service Discovery
-//Problem: Users struggled to find the right service in a large and fragmented catalog.
-//Research: We reviewed existing sections, mapped user journeys, and interviewed users.
-//Iterations: We simplified navigation, grouped related services, and made key options easier to find.
-//Outcome: A clearer catalog that helped users reach the right service faster.
+# The right service, easier to find
+
+The company had expanded its services significantly, but people struggled to find them in a fragmented catalog. We reviewed all existing sections, mapped user journeys and interviewed users, then built a new information architecture with related services grouped together.
+
+Second-level services now appear directly on the page, so people quickly see what the company offers. Basic shipping options and the bonus program are visible within the first scroll. On mobile web, we made the menu three times smaller, so it feels more like an app.
 
 [unified-shipment]
-# Unified Shipment Flow
-//Problem: Creating a shipment worked differently across mobile, B2C web, and B2B web.
-//Research: We compared the flows and identified the steps that could be shared.
-//Iterations: We created one structure with saved addresses, preset package sizes, and clear delivery options.
-//Outcome: A consistent and familiar shipment flow across all platforms.
+# One shipment flow on every platform
+
+Creating a shipment worked differently on mobile, B2C web and B2B web. We compared the flows, found the steps they shared and built one structure for all three.
+
+Forms are grouped into dedicated cards that are faster to move through. Preset box sizes make it quick to check a price, and the address book keeps recent contacts and addresses. The B2B form stays as close as possible to the B2C version, so the flow feels familiar in both.
 
 [online-offline]
-# Online and Offline Journey
-//Problem: Digital services and post-office visits felt like separate experiences.
-//Research: We mapped the full journey—from preparing a shipment to tracking its delivery.
-//Iterations: We added QR access, shared notifications, tracking, and an address book.
-//Outcome: Users could move between online services and post offices more easily.
+# Online and post office in one journey
+
+Digital services and post-office visits felt like separate experiences. We mapped the full journey, from preparing a shipment to tracking its delivery, and looked for the points where online and offline should meet.
+
+Fast QR code access now connects the two, and delivery options are easy to reach at the post office. Notifications, tracking and the address book are shared, so people can move between online services and a visit more easily.
 
 [scalable-structure]
-# Scalable Product Structure
-//Problem: Separate product structures made updates slow and expensive.
-//Research: We identified shared patterns and the different needs of B2C and B2B users.
-//Iterations: We created a shared structure and reusable design patterns.
-//Outcome: One foundation that could support future updates across the whole ecosystem.
+# One foundation for B2C and B2B
+
+Separate product structures made updates slow and expensive for product and design teams. We brought the business requirements into one structure with reusable design patterns. B2B services follow the same concept as B2C while covering different needs.
+
+I proposed a usability-driven roadmap and supervised the design team during concept development. With one shared flow, updates could roll out across the whole account experience instead of one section at a time. The first changes went live after two months, and the company followed this direction for two years.

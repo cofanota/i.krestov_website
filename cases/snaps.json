@@ -1,0 +1,116 @@
+[
+  {
+    "id": "donation",
+    "title": "Donations inside a banking app",
+    "tags": ["B2C", "Fintech", "App"],
+    "media": {
+      "type": "video",
+      "poster": "cases/Snaps/donation.png",
+      "src": "cases/Snaps/View_Modal%20boxy.mp4?v=20261108m",
+      "width": 1024,
+      "height": 1024
+    },
+    "layout": "tall"
+  },
+  {
+    "id": "beyond",
+    "title": "Beyond – wellness and music festival in Cappadocia",
+    "tags": ["B2C", "Festival"],
+    "href": "https://www.awwwards.com/sites/the-beyond",
+    "external": true,
+    "cta": "Awwwards",
+    "media": {
+      "type": "video",
+      "poster": "cases/Snaps/beyond.png",
+      "src": "cases/Snaps/Beyond.mp4?v=20261108m",
+      "width": 1600,
+      "height": 1200
+    },
+    "layout": "native"
+  },
+  {
+    "id": "illustrations",
+    "title": "Illustrations pack for error states",
+    "tags": ["Illustrations", "Motion Design"],
+    "media": {
+      "type": "video",
+      "poster": "cases/Snaps/illustrations.png",
+      "src": "cases/Snaps/illustrations.mp4",
+      "width": 1920,
+      "height": 1080
+    },
+    "layout": "wide"
+  },
+  {
+    "id": "home-office",
+    "title": "Home office",
+    "tags": ["Illustration"],
+    "media": {
+      "type": "image",
+      "src": "cases/Snaps/home-office.webp",
+      "width": 1920,
+      "height": 1430
+    },
+    "layout": "wide"
+  },
+  {
+    "id": "forest-hut",
+    "title": "Night forest hut",
+    "tags": ["Illustration"],
+    "media": {
+      "type": "image",
+      "src": "cases/Snaps/forest-hut.webp",
+      "width": 1920,
+      "height": 1920
+    },
+    "layout": "wide"
+  },
+  {
+    "id": "portrait-stories",
+    "title": "Portrait stories",
+    "tags": ["Product", "UI"],
+    "media": {
+      "type": "image",
+      "src": "cases/Snaps/portrait-stories.webp",
+      "width": 1886,
+      "height": 1297
+    },
+    "layout": "wide"
+  },
+  {
+    "id": "city-dog",
+    "title": "Giant dog on the street",
+    "tags": ["Illustration"],
+    "media": {
+      "type": "image",
+      "src": "cases/Snaps/city-dog.webp",
+      "width": 1800,
+      "height": 1800
+    },
+    "layout": "wide"
+  },
+  {
+    "id": "desk-study",
+    "title": "At the desk",
+    "tags": ["Illustration"],
+    "media": {
+      "type": "image",
+      "src": "cases/Snaps/desk-study.webp",
+      "width": 1920,
+      "height": 1440
+    },
+    "layout": "wide"
+  },
+  {
+    "id": "pink-cat",
+    "title": "Pink hair and a cat",
+    "tags": ["Illustration"],
+    "media": {
+      "type": "image",
+      "src": "cases/Snaps/pink-cat.webp",
+      "width": 1920,
+      "height": 1299
+    },
+    "layout": "wide"
+  }
+]

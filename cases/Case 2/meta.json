@@ -1,22 +1,25 @@
 {
   "slug": "sbibank",
+  "behance": "https://www.behance.net/gallery/88998169/svoj-krug-ot-SBI-Bank",
   "nodeId": "case-sbibank",
-  "title": "SBIBank",
+  "title": "SBI Bank",
   "layout": "split",
   "list": {
     "title": "SBI Bank",
-    "description": "Apps for parents and kids",
-    "tags": ["B2C", "Fintech", "App"]
+    "description": "Family banking apps for parents and children",
+    "tags": ["Fintech", "Banking", "B2C", "App"]
   },
   "hero": {
     "leadCover": "/cases/Case%202/Cover.png?v=20260926hq",
     "cover": "/cases/Case%202/layout/sbi-cover.mp4?v=20261108m",
     "coverPoster": "/cases/Case%202/layout/sbi-cover-poster.jpg?v=20260926v",
+    "coverWidth": 1600,
+    "coverHeight": 1196,
     "mascot": "/cases/Case%202/layout/sbi-icons.png?v=20260926v",
     "mosaic": "promo",
-    "title": "SBIBank",
-    "description": "Family banking with separate parent and child banking apps. Where single user can act in multiple roles within the app",
-    "labels": ["B2C", "Fintech", "App"]
+    "title": "SBI Bank",
+    "description": "Families share money, but not all of it. SBI Bank is family banking in two native apps, one for parents and one for children, and I led the design from discovery to launch.",
+    "labels": ["Fintech", "Banking", "B2C", "App"]
   },
   "meta": {
     "role": "Led design team, art direction, product strategy, and core concepts",
@@ -25,31 +28,15 @@
     "duration": "12 months"
   },
   "score": {
-    "label": "Behance UI Selection",
+    "label": "Project results",
     "slides": [
+      { "value": "8→6", "label": "Months to MVP, planned vs actual" },
       {
         "type": "award",
         "label": "Behance UI Selection",
         "image": "/cases/Case%202/layout/sbi-ui.png?v=20260926v",
         "width": "450",
         "height": "766"
-      }
-    ]
-  },
-  "story": {
-    "title": "Story",
-    "parts": [
-      {
-        "label": "Parent app",
-        "text": "Native iOS and Android apps separated family money from personal accounts. Blue marked shared finances and neutral marked personal ones, so owners could control family spending while each member kept their own."
-      },
-      {
-        "label": "Child app",
-        "text": "The child app stayed savings-first: a goal-based piggy bank, tasks, and history. It taught money in small steps, and a parent could not open a child’s savings without permission."
-      },
-      {
-        "label": "Full bank",
-        "text": "Single users still needed a complete bank, so ordering a card, payments, deposits, loans, and loyalty lived in the same product as the family roles."
       }
     ]
   },
@@ -60,127 +47,80 @@
   "sections": [
     {
       "id": "two-apps",
-      "menuLabel": "Two Apps, One Banking System",
-      "title": "Two Apps, One Banking System",
+      "menuLabel": "Two native apps in six months",
+      "title": "Two native apps in six months",
       "beats": [
-        {
-          "label": "Problem",
-          "text": "The team had to deliver native parent and child apps, including the complete banking core, within a reduced MVP timeline."
-        },
-        {
-          "label": "Research",
-          "text": "We prioritized essential scenarios and identified reusable patterns across accounts, cards, transactions, payments, and family features."
-        },
-        {
-          "label": "Iterations",
-          "text": "We built a shared design foundation while adapting navigation, content, and functionality to each audience."
-        },
-        {
-          "label": "Outcome",
-          "text": "Two connected native apps with a consistent product language, released in six months instead of the initially planned eight."
-        }
+        { "text": "We had to deliver two fully native apps on iOS and Android on a shortened timeline: a parent app with the full banking core inside, and a separate child app. We put the essential scenarios first and looked for what both apps could share across accounts, cards, transactions and payments." },
+        { "text": "One design foundation, with navigation and content adapted to each audience, got both apps released in six months instead of eight. I worked from the client’s office and led a remote team of product designers, illustrators and motion designers." }
       ],
       "media": {
         "type": "phone",
         "images": [
-          "/cases/Case%202/layout/two-apps-child.png?v=20260925c",
-          "/cases/Case%202/layout/two-apps-family.png?v=20260924b",
-          "/cases/Case%202/layout/two-apps-savings.png?v=20260924b"
+          "/assets/images/tiles/sbibank/two-apps-child.png?v=shadow",
+          "/assets/images/tiles/sbibank/two-apps-family.png?v=shadow",
+          "/assets/images/tiles/sbibank/two-apps-savings.png?v=shadow"
         ]
       }
     },
     {
       "id": "family-finances",
-      "menuLabel": "Family and Personal Finances",
-      "title": "Family and Personal Finances",
+      "menuLabel": "Family and personal money, clearly apart",
+      "title": "Family and personal money, clearly apart",
       "beats": [
-        {
-          "label": "Problem",
-          "text": "Parents needed to manage shared family money without mixing it with their personal accounts, while different family members required different levels of access."
-        },
-        {
-          "label": "Research",
-          "text": "We mapped family roles, permissions, spending scenarios, and the needs of both family and single users."
-        },
-        {
-          "label": "Iterations",
-          "text": "We separated family and personal finances through account structure, permissions, and color-coded interfaces."
-        },
-        {
-          "label": "Outcome",
-          "text": "A clear family banking model where owners could control shared spending while each member retained access to their own finances."
-        }
+        { "text": "Parents needed to manage shared money without mixing it with their own, and each family member needed different access. We separated the two with account structure, permissions and color: blue for family, neutral for personal." },
+        { "text": "The family owner controls spending and child accounts, while other parents manage their own finances. Family avatars on the home screen show each member’s status and alerts. The bank has Japanese roots, so we added a small Easter egg in the center of the screen: a shortcut for moving money between personal and family accounts." }
       ],
       "media": {
         "type": "phone",
         "images": [
-          "/cases/Case%202/layout/child-cards.png?v=20260925a",
-          "/cases/Case%202/layout/family-account.png?v=20260925a",
-          "/cases/Case%202/layout/personal-account.png?v=20260925a"
+          "/assets/images/tiles/sbibank/child-cards.png?v=shadow",
+          "/assets/images/tiles/sbibank/family-account.png?v=shadow",
+          "/assets/images/tiles/sbibank/personal-account.png?v=shadow"
         ]
       }
     },
     {
       "id": "banking-children",
-      "menuLabel": "Banking for Children",
-      "title": "Banking for Children",
+      "menuLabel": "A piggy bank that teaches children to save",
+      "title": "A piggy bank that teaches children to save",
       "beats": [
-        {
-          "label": "Problem",
-          "text": "The child app needed to teach financial responsibility without becoming too complex, restrictive, or dependent on constant parental control."
-        },
-        {
-          "label": "Research",
-          "text": "We explored via survey how parents introduced money to children and found different needs across age groups."
-        },
-        {
-          "label": "Iterations",
-          "text": "We designed rewarded tasks, goal-based piggy banks, child-friendly copy, and age-appropriate controls with parental approval."
-        },
-        {
-          "label": "Outcome",
-          "text": "A savings-first experience that gave children more independence while keeping parents informed and in control."
-        }
+        { "text": "Children needed to learn how money works without constant parental control, and our survey of parents showed that needs change with age. I came up with a goal-based piggy bank: a child saves for a dream toy, and parents add small rewarded tasks to help them get there. Older teens can learn how deposits work and save toward larger purchases." },
+        { "text": "Children have a say too. They can decline a task, and a parent can’t open the piggy bank without the child’s permission. All copy uses simple language, with no banking jargon. Parents were interested because the feature helped them learn more about what their child likes." }
       ],
       "media": {
         "type": "phone",
         "images": [
-          "/cases/Case%202/layout/child-theme.png?v=20260925d",
-          "/cases/Case%202/layout/child-piggy.png?v=20260925d",
-          "/cases/Case%202/layout/child-task.png?v=20260925e"
+          "/assets/images/tiles/sbibank/child-theme.png?v=shadow",
+          "/assets/images/tiles/sbibank/child-piggy.png?v=shadow",
+          "/assets/images/tiles/sbibank/child-task.png?v=shadow"
         ]
       }
     },
     {
       "id": "payment-scenarios",
-      "menuLabel": "Complex Payment Scenarios",
-      "title": "Complex Payment Scenarios",
+      "menuLabel": "One structure for payments and transfers",
+      "title": "One structure for payments and transfers",
       "beats": [
-        {
-          "label": "Problem",
-          "text": "The bank supported a wide range of service providers, many of which returned inconsistent or unstructured payment data."
-        },
-        {
-          "label": "Research",
-          "text": "We analyzed key payment types, repeat-payment behavior, provider requirements, and common input patterns."
-        },
-        {
-          "label": "Iterations",
-          "text": "We introduced adaptive local forms, autocomplete, recent-activity templates, and a consistent structure across payment and transfer flows."
-        },
-        {
-          "label": "Outcome",
-          "text": "A scalable payment experience that supported diverse providers while remaining predictable and easy to use."
-        }
+        { "text": "The bank supported a wide range of service payments, from internet to taxes and utilities, and some providers returned unstructured data. We built a local form builder to show their forms correctly and kept one layout across payments and transfers." },
+        { "text": "To cut down on typing, the app suggests matches as people enter a number and creates payment templates from their recent activity." }
       ],
       "media": {
         "type": "phone",
         "images": [
-          "/cases/Case%202/layout/payment-done.png?v=20260925f",
-          "/cases/Case%202/layout/payment-transfer.png?v=20260925f",
-          "/cases/Case%202/layout/payment-templates.png?v=20260925f"
+          "/assets/images/tiles/sbibank/payment-done.png?v=shadow",
+          "/assets/images/tiles/sbibank/payment-transfer.png?v=shadow",
+          "/assets/images/tiles/sbibank/payment-templates.png?v=shadow"
         ]
       }
+    },
+    {
+      "id": "full-bank",
+      "menuLabel": "A complete bank for single users too",
+      "title": "A complete bank for single users too",
+      "beats": [
+        { "text": "Not every customer banks as a family, so single users needed a complete bank too. We designed everything from ordering a card to payments, deposits, loans and loyalty in the same product as the family roles." },
+        { "text": "Everyday details got the same attention: quick card limits and settings, history filters that adapt to the current screen, a deposit calculator with a dynamic interest rate preview, and support for NFC wearables." }
+      ]
     }
   ]
 }

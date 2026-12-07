@@ -1,31 +1,44 @@
 We are creating a portfolio website with a classical full-size page layout.
 
 Pages:
-The top-level portfolio is a single full-width scrolling page. Section labels in the shared bottom navigation pill act as in-page anchors. Case detail pages remain separate full documents. There is no map canvas, camera pan, zoom, connector lines, top header, or right-side menu.
+The top-level portfolio is a single full-width scrolling page. A sticky top header holds brand, section filters, and Contact. Case detail pages remain separate full documents. There is no map canvas, camera pan, zoom, connector lines, bottom navigation pill, or right-side menu.
 
 Architecture:
-One-page portfolio at `/` with anchored sections, plus project documents at the site root.
-Routes: `/` (Home / Cases / Experience / Tools / About / Contact sections; Tools is on-page only, Experience is in the pill), `/{Project}` (e.g. `/Picksell`).
+One-page portfolio at `/` plus project documents at the site root.
+Routes: `/` (hero → Snaps / Cases / Posts feeds → About footer with Experience + Contacts), `/{Project}` (e.g. `/Picksell`).
 There are no separate About, Cases list, Contacts, or Blog documents.
-Browser Back/Forward work through normal document navigation and URL hashes for in-page sections.
+Browser Back/Forward work through normal document navigation and URL hashes for in-page sections (`#about`, `#contact`).
 
 Layout:
-- Full-width scrolling page on `--fill-bg-lvl-0` (beige); section content lives in white rounded cards (`--radius-section-card`, 2rem).
-- Homepage section order (Figma `12449:8725`): Hero → Cases card → Experience + Tools row → About card → Contact footer.
-- One fixed bottom pill (not the Figma inline header position) that blends identity, section anchors, theme, and the primary CTA.
-  - Desktop: avatar + name, Cases / Experience / About / Contact, theme switch, Get in Touch.
-  - Compact/mobile: avatar, theme switch, and Get in Touch in one row (no More / dots menu). Section anchors stay desktop-only.
-- Case details keep an in-content Back link to the Cases section on the root page.
-- Elements scale proportionally with viewport size (rem + ui-scale tokens). Reserve bottom inset so content is never covered by the pill, including safe-area.
+- Full-width scrolling page on `--fill-bg-lvl-0` (beige). No white rounded section cards on the homepage.
+- Sticky top header with solid background and bottom border — content never paints under it.
+- First scroll shrinks the large `cofanota` lettermark into the header; feeds move up.
+- Homepage order (Figma December `15001:13797`): Hero brand → Snaps / Cases / Posts → About footer.
+- Desktop: three independent-scroll columns (Snaps, Cases, Posts). Chunk load 10, then 10 on near-end scroll.
+- Tablet: Snaps horizontal scroll; Cases + Posts vertical side-by-side with the same chunk logic.
+- Mobile: stacked sections; Snaps horizontal; Cases/Posts load 5 with a Load more control.
+- When a desktop/tablet column is exhausted, further scroll promotes to the page and reveals About.
+- Header nav: `home` `product` `graphic` `art` `about` — only **about** is active for now. Contact CTA stays.
+- Case details keep an in-content Back link to the root page.
+- Elements use rem units and Figma spacing/typography. Prefer exact Figma insets (e.g. 40px page inset, 16px cell padding).
 
 Content:
-Implementation uses Figma MCP as the source of truth for structure, copy, and assets.
-- **Cases list:** titles, descriptions, tags, order, and URLs from `cases/index.json` + per-case `meta.json` (`list` fields). Hover/focus on capable devices reveals `hero.cover` inside each row link; on compact/mobile the cover stays visible. Click still navigates to `/{Project}` (e.g. `/Picksell`).
-- **Tools:** keep the eight real tools from code (Figma may show repeated placeholders).
-Primary shared reference nodes in file cpLveNkdlW6XRiHClNtgWn:
-- Desktop one-page portfolio (homepage): 12449:8725
-- Desktop Home shell with bottom pill (nav reference): 12196:6136
-- Mobile collapsed/expanded pill: 12446:16315
+Implementation uses Figma MCP as the source of truth for structure, copy, spacing, typography, and assets.
+- **Snaps:** Home cards without case subpages (media under `cases/Snaps/`). Beyond keeps its Awwwards link. Hover shows the title.
+- **Cases:** From `cases/index.json` + per-case `meta.json` (`list` fields). No cover by default; hover shows cover as overlay. Click → `/{Project}`.
+- **Posts:** Three empty Post shells for now; fill real data later.
+- **About:** Bio, stats, story, experience list, and contacts below the feeds.
+
+Primary shared reference — file `AljSb4CwLzLzox6hhoSUvj` (Site 26 / Web '27):
+- December section overview: `15001:13797`
+- Desktop hero: `15001:13806`
+- Desktop scrolled: `15005:423`
+- Tablet: `15008:15997`
+- Mobile hero: `15007:15489`
+- Mobile scrolled: `15007:15786`
+- Case component: `15003:16426`
+- Post component: `15005:416`
+- Snap media cell: `15007:15451`
 
 Composer instructions:
 **HARD RULE:** Read [`.cursor/rules/figma-mcp-fresh-stop.mdc`](../.cursor/rules/figma-mcp-fresh-stop.mdc). If Figma MCP is not connected or you do not have a **fresh live fetch** for the target node in **this session**, **STOP** — do not implement from stale cache, transcripts, or guesses. See `Rules/Figma-fetch.md`.
@@ -34,7 +47,7 @@ Before implementation, use Figma MCP as the source of truth for structure, compo
 
 Reuse Figma components and variants instead of inventing replacement UI.
 
-JavaScript is allowed only for page-specific behavior that cannot be done in HTML/CSS alone (theme, mobile pill expand/collapse, cases content hydration, galleries, About media, cursor, section-anchor navigation, in-view text reveal, home hero intro). Do not reintroduce map routing or History API SPA navigation.
+JavaScript is allowed only for page-specific behavior that cannot be done in HTML/CSS alone (theme, brand scroll morph, column overflow + chunk loading, mobile Load more, cases hydration, galleries, cursor, hash navigation to About/Contact). Do not reintroduce map routing or History API SPA navigation.
 
 Keep all implementation constraints from @Design.md: semantic HTML, no CSS frameworks, rem units only, and only Figma-provided styles, variables, icons and components. Cutout media must stay transparent (`Rules/Assets.md`, `.cursor/rules/transparent-assets.mdc`).
 

@@ -190,6 +190,18 @@
   --font-heading: "Satoshi", sans-serif;
   --font-body: "Onest", sans-serif;
   --font-accent: "Fraunces", serif;
+  --font-2: "Geist", "Onest", sans-serif;
+  --font-hand: "Drafty Hand Filled", "Fraunces", cursive;
+  --font-hand-open: "Drafty Hand Open", "Fraunces", cursive;
+  --home-page-inset: 1.25rem;
+  --home-header-height: 4.25rem;
+  --home-case-row-height: 12.5rem;
+  --home-col-snaps: 25.9375rem;
+  --home-col-posts: 21.875rem;
+  --home-feed-divider: var(--text-neutral-primary);
+  --home-placeholder: #ccccbe;
+  --letter-spacing-action-secondary-tight: -0.0175rem;
+  --letter-spacing-heading-tertiary-tight: -0.015rem;
 }
 
 /* Use Colors — Dark mode (Figma collection, resolved via MCP) */

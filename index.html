@@ -15,11 +15,22 @@
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" href="/assets/images/favicon.png">
   <link rel="apple-touch-icon" href="/assets/images/favicon.png">
-  <meta property="og:image" content="https://www.cofanota.com/assets/images/link%20preview.png">
+  <meta property="og:image" content="https://www.cofanota.com/assets/images/link-preview.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://www.cofanota.com/assets/images/link%20preview.png">
+  <meta name="twitter:image" content="https://www.cofanota.com/assets/images/link-preview.jpg">
 
-  <title>Ivan Krestov — Product Designer</title>
+  <title>Ivan Krestov — Staff Product Designer</title>
+  <meta name="description" content="Staff Product Designer and design lead for fintech: open banking, KYC, payments and family banking. 10+ years in product design, largest team led 30+ designers.">
+  <link rel="canonical" href="https://www.cofanota.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ivan Krestov">
+  <meta property="og:url" content="https://www.cofanota.com/">
+  <meta property="og:title" content="Ivan Krestov — Staff Product Designer">
+  <meta property="og:description" content="Staff Product Designer and design lead for fintech: open banking, KYC, payments and family banking. 10+ years in product design, largest team led 30+ designers.">
+  <meta property="og:image:width" content="2400">
+  <meta property="og:image:height" content="1260">
+  <meta name="twitter:title" content="Ivan Krestov — Staff Product Designer">
+  <meta name="twitter:description" content="Staff Product Designer and design lead for fintech: open banking, KYC, payments and family banking. 10+ years in product design, largest team led 30+ designers.">
   <script>
     (function () {
       var stored;
@@ -56,65 +67,48 @@
   <script>
     (function () {
       try {
-        var hash = String(window.location.hash || "").replace(/^#/, "");
-        var pending = "";
-        try {
-          pending = sessionStorage.getItem("icross-scroll-section") || "";
-        } catch (error) {
-          pending = "";
-        }
-        var atHomeStart = (!hash || hash === "home") && (!pending || pending === "home");
-        if (atHomeStart) {
-          document.documentElement.classList.add("is-nav-at-start");
-        }
         if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
           document.documentElement.classList.add("js-reveal");
-          if (atHomeStart) {
-            document.documentElement.classList.add("is-hero-intro");
-          }
         }
       } catch (error) {}
     })();
   </script>
-  <script src="js/background-perf.js"></script>
-  <link rel="stylesheet" href="css/tokens.css?v=20260915z">
-  <link rel="stylesheet" href="css/fonts.css?v=20261027headline">
-  <link rel="stylesheet" href="css/base.css?v=20260915f">
-  <link rel="stylesheet" href="css/components.css?v=20261108media">
-  <link rel="stylesheet" href="css/responsive.css?v=20261027squares">
-  <link rel="stylesheet" href="css/cursor.css">
+  <script src="js/background-perf.js?v=20261207pub"></script>
+  <link rel="stylesheet" href="css/tokens.css?v=20261207pub">
+  <link rel="stylesheet" href="css/fonts.css?v=20261207pub">
+  <link rel="stylesheet" href="css/base.css?v=20261207pub">
+  <link rel="stylesheet" href="css/home-2027.css?v=20261207desk">
+  <link rel="stylesheet" href="css/cursor.css?v=20261207pub">
 </head>
-<body class="page page--home" data-page="home">
+<body class="page page--home-2027" data-page="home">
 
-  <div class="page__background" aria-hidden="true">
-    <div class="page__background-grid"></div>
-  </div>
-  <nav class="site-nav" aria-label="Site navigation" data-site-nav>
-    <div class="site-nav__pill">
-      <a class="site-nav__identity" href="#home">
-        <span class="site-nav__avatar">
-          <img src="/assets/images/avatar.jpg" alt="" width="48" height="48">
-        </span>
-        <span class="site-nav__name">Ivan Krestov</span>
-      </a>
-      <div class="site-nav__panel" id="site-nav-panel">
-        <ul class="site-nav__routes">
-          <li>
-            <a class="site-nav__link" href="#home" data-nav-section="home">Home</a>
-          </li>
-          <li>
-            <a class="site-nav__link" href="#about" data-nav-section="about">About</a>
-          </li>
-          <li>
-            <a class="site-nav__link" href="#cases" data-nav-section="cases">Cases</a>
-          </li>
-          <li>
-            <a class="site-nav__link" href="#contact" data-nav-section="contact">Contacts</a>
-          </li>
-        </ul>
-      </div>
-      <div class="site-nav__actions">
-      <div class="theme-switch site-nav__theme" role="group" aria-label="Theme">
+  <header class="site-header" data-site-header>
+    <nav class="site-header__nav" aria-label="Primary" data-header-nav>
+      <span class="site-header__link-inert" aria-disabled="true">home</span>
+      <span class="site-header__link-inert" aria-disabled="true">product</span>
+      <span class="site-header__link-inert" aria-disabled="true">graphic</span>
+      <span class="site-header__link-inert" aria-disabled="true">art</span>
+      <a class="site-header__link" href="#about">about</a>
+    </nav>
+
+    <p class="site-header__title" data-header-title>
+      <span>Ivan Krestov</span>
+      <span class="site-header__title-dash">—</span>
+      <span>Staff Product Designer</span>
+    </p>
+
+    <div class="site-header__brand" data-brand-slot aria-hidden="true">
+      <img
+        class="site-header__brand-img"
+        src="assets/brand/cofanota.svg"
+        alt=""
+        width="168"
+        height="30"
+      >
+    </div>
+
+    <div class="site-header__actions">
+      <div class="theme-switch site-header__theme" role="group" aria-label="Theme" data-theme-desktop>
         <button
           type="button"
           class="theme-switch__segment is-active"
@@ -122,9 +116,9 @@
           aria-pressed="true"
           aria-label="Light theme"
         >
-      <svg class="theme-switch__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-        <path d="M12.8998 6.44641C13.7818 6.58822 14.5949 6.93586 15.2893 7.43738L17.7283 4.99951L19.0005 6.27283L16.5615 8.70959C17.0635 9.40426 17.4106 10.2177 17.5525 11.1002H21V12.8998H17.5525C17.4106 13.782 17.0632 14.5948 16.5615 15.2893L19.0005 17.7283L17.7283 19.0005L15.2893 16.5615C14.5948 17.0632 13.782 17.4106 12.8998 17.5525V21H11.1002V17.5525C10.2177 17.4106 9.40426 17.0635 8.70959 16.5615L6.27173 19.0005L4.99951 17.7272L7.43738 15.2893C6.9359 14.5949 6.58933 13.7818 6.44751 12.8998H3V11.1002H6.44751C6.58938 10.2179 6.93561 9.40415 7.43738 8.70959L4.99951 6.27173L6.27173 4.99951L8.70959 7.43738C9.40419 6.93558 10.2179 6.58826 11.1002 6.44641V3H12.8998V6.44641ZM12 8.17456C9.88751 8.17456 8.17456 9.88751 8.17456 12C8.17456 14.1125 9.88751 15.8254 12 15.8254C14.1125 15.8254 15.8254 14.1125 15.8254 12C15.8254 9.88751 14.1125 8.17456 12 8.17456Z" fill="currentColor"/>
-      </svg>
+          <svg class="theme-switch__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12.8998 6.44641C13.7818 6.58822 14.5949 6.93586 15.2893 7.43738L17.7283 4.99951L19.0005 6.27283L16.5615 8.70959C17.0635 9.40426 17.4106 10.2177 17.5525 11.1002H21V12.8998H17.5525C17.4106 13.782 17.0632 14.5948 16.5615 15.2893L19.0005 17.7283L17.7283 19.0005L15.2893 16.5615C14.5948 17.0632 13.782 17.4106 12.8998 17.5525V21H11.1002V17.5525C10.2177 17.4106 9.40426 17.0635 8.70959 16.5615L6.27173 19.0005L4.99951 17.7272L7.43738 15.2893C6.9359 14.5949 6.58933 13.7818 6.44751 12.8998H3V11.1002H6.44751C6.58938 10.2179 6.93561 9.40415 7.43738 8.70959L4.99951 6.27173L6.27173 4.99951L8.70959 7.43738C9.40419 6.93558 10.2179 6.58826 11.1002 6.44641V3H12.8998V6.44641ZM12 8.17456C9.88751 8.17456 8.17456 9.88751 8.17456 12C8.17456 14.1125 9.88751 15.8254 12 15.8254C14.1125 15.8254 15.8254 14.1125 15.8254 12C15.8254 9.88751 14.1125 8.17456 12 8.17456Z" fill="currentColor"/>
+          </svg>
         </button>
         <button
           type="button"
@@ -133,239 +127,177 @@
           aria-pressed="false"
           aria-label="Dark theme"
         >
-      <svg class="theme-switch__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-        <path d="M13.3183 4.5C14.9252 4.5 16.4132 5.00672 17.6337 5.86719L17.1962 6.74316C16.5739 6.50591 15.899 6.375 15.1933 6.375C12.0867 6.375 9.56831 8.8934 9.56831 12C9.56831 15.1066 12.0867 17.625 15.1933 17.625C15.8991 17.625 16.5738 17.4932 17.1962 17.2559L17.6337 18.1318C16.4131 18.9925 14.9254 19.5 13.3183 19.5C9.17617 19.5 5.81831 16.1421 5.81831 12C5.81831 7.85786 9.17617 4.5 13.3183 4.5Z" fill="currentColor"/>
-      </svg>
+          <svg class="theme-switch__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <path d="M13.3183 4.5C14.9252 4.5 16.4132 5.00672 17.6337 5.86719L17.1962 6.74316C16.5739 6.50591 15.899 6.375 15.1933 6.375C12.0867 6.375 9.56831 8.8934 9.56831 12C9.56831 15.1066 12.0867 17.625 15.1933 17.625C15.8991 17.625 16.5738 17.4932 17.1962 17.2559L17.6337 18.1318C16.4131 18.9925 14.9254 19.5 13.3183 19.5C9.17617 19.5 5.81831 16.1421 5.81831 12C5.81831 7.85786 9.17617 4.5 13.3183 4.5Z" fill="currentColor"/>
+          </svg>
         </button>
       </div>
-        <a class="btn site-nav__cta" href="#contact" aria-label="Get in Touch">
-          <span class="btn__label">Get in Touch</span>
-          <span class="btn__icon" aria-hidden="true">
-          <svg class="btn__icon-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M18.0978 6.14321L12.7074 20.4122L12.0739 20.4126L10.2562 14.1549L14.2936 9.94869L14.1661 9.82159L9.61625 13.5152L8.74403 13.2779L3.82925 12.1676L3.8297 11.5336L18.0978 6.14321Z" fill="currentColor"/>
-          </svg>
-          </span>
-        </a>
+      <button
+        type="button"
+        class="btn-icon site-header__menu"
+        data-menu-toggle
+        aria-expanded="false"
+        aria-controls="mobile-nav-panel"
+        aria-label="Open menu"
+      >
+        <img src="assets/brand/menu.svg" alt="" width="24" height="24">
+      </button>
+      <a class="btn-contact" href="#contact">
+        <span class="btn-contact__label">Contact</span>
+        <span class="btn-contact__icon" aria-hidden="true"></span>
+      </a>
+    </div>
+
+    <div class="site-header__panel" id="mobile-nav-panel" data-menu-panel>
+      <span class="site-header__link-inert" aria-disabled="true">
+        home
+        <img class="site-header__panel-arrow" src="assets/brand/link-arrow.svg" alt="" width="10" height="10">
+      </span>
+      <span class="site-header__link-inert" aria-disabled="true">
+        product
+        <img class="site-header__panel-arrow" src="assets/brand/link-arrow.svg" alt="" width="10" height="10">
+      </span>
+      <span class="site-header__link-inert" aria-disabled="true">
+        graphic
+        <img class="site-header__panel-arrow" src="assets/brand/link-arrow.svg" alt="" width="10" height="10">
+      </span>
+      <span class="site-header__link-inert" aria-disabled="true">
+        art
+        <img class="site-header__panel-arrow" src="assets/brand/link-arrow.svg" alt="" width="10" height="10">
+      </span>
+      <a class="site-header__link" href="#about">
+        about
+        <img class="site-header__panel-arrow" src="assets/brand/link-arrow.svg" alt="" width="10" height="10">
+      </a>
+      <div class="site-header__panel-row">
+        <div class="theme-switch site-header__theme site-header__theme--panel" role="group" aria-label="Theme" data-theme-mobile>
+          <button
+            type="button"
+            class="theme-switch__segment is-active"
+            data-theme-value="light"
+            aria-pressed="true"
+            aria-label="Light theme"
+          >
+            <svg class="theme-switch__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12.8998 6.44641C13.7818 6.58822 14.5949 6.93586 15.2893 7.43738L17.7283 4.99951L19.0005 6.27283L16.5615 8.70959C17.0635 9.40426 17.4106 10.2177 17.5525 11.1002H21V12.8998H17.5525C17.4106 13.782 17.0632 14.5948 16.5615 15.2893L19.0005 17.7283L17.7283 19.0005L15.2893 16.5615C14.5948 17.0632 13.782 17.4106 12.8998 17.5525V21H11.1002V17.5525C10.2177 17.4106 9.40426 17.0635 8.70959 16.5615L6.27173 19.0005L4.99951 17.7272L7.43738 15.2893C6.9359 14.5949 6.58933 13.7818 6.44751 12.8998H3V11.1002H6.44751C6.58938 10.2179 6.93561 9.40415 7.43738 8.70959L4.99951 6.27173L6.27173 4.99951L8.70959 7.43738C9.40419 6.93558 10.2179 6.58826 11.1002 6.44641V3H12.8998V6.44641ZM12 8.17456C9.88751 8.17456 8.17456 9.88751 8.17456 12C8.17456 14.1125 9.88751 15.8254 12 15.8254C14.1125 15.8254 15.8254 14.1125 15.8254 12C15.8254 9.88751 14.1125 8.17456 12 8.17456Z" fill="currentColor"/>
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="theme-switch__segment"
+            data-theme-value="dark"
+            aria-pressed="false"
+            aria-label="Dark theme"
+          >
+            <svg class="theme-switch__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+              <path d="M13.3183 4.5C14.9252 4.5 16.4132 5.00672 17.6337 5.86719L17.1962 6.74316C16.5739 6.50591 15.899 6.375 15.1933 6.375C12.0867 6.375 9.56831 8.8934 9.56831 12C9.56831 15.1066 12.0867 17.625 15.1933 17.625C15.8991 17.625 16.5738 17.4932 17.1962 17.2559L17.6337 18.1318C16.4131 18.9925 14.9254 19.5 13.3183 19.5C9.17617 19.5 5.81831 16.1421 5.81831 12C5.81831 7.85786 9.17617 4.5 13.3183 4.5Z" fill="currentColor"/>
+            </svg>
+          </button>
+        </div>
       </div>
     </div>
-  </nav>
+  </header>
+
+  <div class="home-brand-fly" data-brand-fly aria-hidden="true">
+    <img src="assets/brand/cofanota.svg" alt="" width="1357" height="239">
+  </div>
+
   <main class="page-main">
-    <div class="folio-stack">
-      <div class="folio-stack__inner">
+    <section class="home-hero" data-home-hero aria-label="Brand">
+      <div class="home-hero__mark">
+        <p class="home-hero__tagline">Structuring chaos via flows and emotions</p>
+        <div class="home-brand" data-home-brand>
+          <video class="home-avatar" autoplay muted loop playsinline preload="metadata" poster="assets/home-avatar/avatar-poster.jpg" aria-hidden="true" tabindex="-1">
+            <source src="assets/home-avatar/avatar.webm" type="video/webm">
+            <source src="assets/home-avatar/avatar.mp4" type="video/mp4">
+          </video>
+          <h1 class="home-brand__word">
+            <img
+              class="home-brand__logo"
+              data-brand-hero-img
+              src="assets/brand/cofanota.svg"
+              alt="cofanota"
+              width="1357"
+              height="239"
+            >
+          </h1>
+        </div>
+      </div>
 
-        <section class="folio-hero" id="home">
-          <div class="folio-hero__intro">
-            <h1 class="folio-hero__headline">
-              <span class="folio-hero__headline-line">Structuring chaos</span>
-              <span class="folio-hero__headline-line">via flows and <span class="folio-hero__headline-accent">emot<span class="folio-hero__headline-em">i</span>ons</span></span>
-            </h1>
-            <div class="folio-hero__meta reveal">
-              <p class="folio-hero__lede">Staff Product Designer with design leadership experience, turning complex problems into clear product direction, scalable systems, and shipped digital products.</p>
-              <dl class="folio-hero__stats">
-                <div class="folio-hero__stat">
-                  <dt class="folio-hero__stat-value">B2B · B2C · SaaS · Fintech</dt>
-                  <dd class="folio-hero__stat-label">Product Domain<br>Experience</dd>
-                </div>
-                <div class="folio-hero__stat">
-                  <dt class="folio-hero__stat-value">10+</dt>
-                  <dd class="folio-hero__stat-label">years in<br>product design</dd>
-                </div>
-                <div class="folio-hero__stat">
-                  <dt class="folio-hero__stat-value">30+</dt>
-                  <dd class="folio-hero__stat-label">designers in<br>largest team led</dd>
-                </div>
-              </dl>
+      <div class="home-hero__intro">
+        <p class="home-hero__lede">
+          A product and its marketing should work as one. So I work where product ownership, UX and graphic design meet, hands-on from first idea to release.
+        </p>
+        <ul class="home-hero__stats">
+          <li>
+            <p class="home-hero__stat-value">B2B · B2C · SaaS · Fintech</p>
+            <p class="home-hero__stat-label">Product Domain<br>Experience</p>
+          </li>
+          <li>
+            <p class="home-hero__stat-value">10+</p>
+            <p class="home-hero__stat-label">years in<br>product design</p>
+          </li>
+          <li>
+            <p class="home-hero__stat-value">30+</p>
+            <p class="home-hero__stat-label">designers in<br>largest team led</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="home-feeds" data-home-feeds aria-label="Work">
+      <div class="home-feeds__labels" aria-hidden="true">
+        <div class="home-feeds__label">Snaps</div>
+        <div class="home-feeds__label home-feeds__label--inset">Cases</div>
+        <div class="home-feeds__label home-feeds__label--inset">Posts</div>
+      </div>
+
+      <div class="home-feeds__columns">
+        <div class="home-col home-col--snaps">
+          <div class="home-section-bar">
+            <span class="home-feeds__label">Snaps</span>
+          </div>
+          <div class="home-col__scroll" data-feed-scroll="snaps">
+            <div class="home-col__list" data-feed-list="snaps"></div>
+          </div>
+        </div>
+
+        <div class="home-feeds__split">
+          <div class="home-col home-col--cases" id="cases">
+            <div class="home-section-bar">
+              <span class="home-feeds__label">Cases</span>
             </div>
-          </div>
-        </section>
-
-        <section class="folio-bento" id="cases" aria-labelledby="cases-heading">
-          <h2 class="sr-only" id="cases-heading">Cases</h2>
-
-          <div class="folio-bento__row folio-bento__row--hero" data-reveal-stagger="0.12">
-            <a class="case-tile reveal" href="Mindloom" data-case-slug="mindloom">
-              <figure class="case-tile__media">
-                <picture>
-                  <source type="image/webp" srcset="cases/Snaps/mindloom.webp">
-                  <img src="cases/Snaps/mindloom.png" alt="" width="3200" height="1800" decoding="async" fetchpriority="high">
-                </picture>
-                <figcaption class="sr-only">B2C, Healthcare, SaaS</figcaption>
-              </figure>
-              <div class="case-tile__footer">
-                <h3 class="case-tile__title">Mindloom – AI therapy platform</h3>
-              </div>
-            </a>
-            <article class="case-tile reveal" data-case-slug="donation">
-              <figure class="case-tile__media case-tile__media--stroke">
-                <video
-                  class="case-tile__video"
-                  width="1024"
-                  height="1024"
-                  muted
-                  playsinline
-                  webkit-playsinline
-                  loop
-                  autoplay
-                  preload="none"
-                  poster="cases/Snaps/donation.png"
-                  data-src="cases/Snaps/View_Modal%20boxy.mp4?v=20261108m"
-                  aria-hidden="true"
-                ></video>
-                <figcaption class="sr-only">B2C, Fintech, App</figcaption>
-              </figure>
-              <div class="case-tile__footer">
-                <h3 class="case-tile__title">Donation via amount wheel</h3>
-              </div>
-            </article>
-          </div>
-
-          <div class="folio-bento__row folio-bento__row--split">
-            <div class="folio-bento__stack" data-reveal-stagger="0.12">
-              <a class="case-tile reveal" href="SBIBank" data-case-slug="sbibank">
-                <figure class="case-tile__media case-tile__media--stroke">
-                  <video
-                    class="case-tile__video"
-                    width="2740"
-                    height="2048"
-                    muted
-                    playsinline
-                    webkit-playsinline
-                    loop
-                    autoplay
-                    preload="none"
-                    poster="cases/Case%202/layout/sbi-cover-poster.jpg?v=20260926v"
-                    data-src="cases/Case%202/layout/sbi-cover.mp4?v=20261108m"
-                    aria-hidden="true"
-                  ></video>
-                  <figcaption class="sr-only">B2C, Fintech, App</figcaption>
-                </figure>
-                <div class="case-tile__footer">
-                  <h3 class="case-tile__title">SBI Bank – Apps for parents and kids</h3>
-                </div>
-              </a>
-              <a
-                class="case-tile reveal"
-                href="https://www.awwwards.com/sites/the-beyond"
-                target="_blank"
-                rel="noopener noreferrer"
-                data-case-slug="beyond"
-              >
-                <figure class="case-tile__media case-tile__media--stroke">
-                  <video
-                    class="case-tile__video"
-                    width="1600"
-                    height="1200"
-                    muted
-                    playsinline
-                    webkit-playsinline
-                    loop
-                    autoplay
-                    preload="none"
-                    poster="cases/Snaps/beyond.png"
-                    data-src="cases/Snaps/Beyond.mp4?v=20261108m"
-                    aria-hidden="true"
-                  ></video>
-                  <figcaption class="sr-only">B2C, Festival</figcaption>
-                </figure>
-                <div class="case-tile__footer">
-                  <h3 class="case-tile__title">Beyond – wellness and music festival in Cappadocia<img class="case-tile__title-icon" src="assets/images/link-arrow.svg" alt="" width="24" height="24"></h3>
-                </div>
-              </a>
+            <div class="home-col__scroll" data-feed-scroll="cases">
+              <div class="home-col__list" data-feed-list="cases"></div>
             </div>
-            <a class="case-tile reveal" href="Picksell" data-case-slug="picksell">
-              <figure class="case-tile__media case-tile__media--stroke">
-                <video
-                  class="case-tile__video"
-                  width="1024"
-                  height="1024"
-                  muted
-                  playsinline
-                  webkit-playsinline
-                  loop
-                  autoplay
-                  preload="none"
-                  poster="cases/Case%201/App/App%20Vi1.jpg?v=20260915vi1"
-                  data-src="cases/Case%201/App/App%20Vi1.mp4?v=20260915vi1"
-                  aria-hidden="true"
-                ></video>
-                <figcaption class="sr-only">B2C, B2B, Fintech, App, E-com, SaaS</figcaption>
-              </figure>
-              <div class="case-tile__footer">
-                <h3 class="case-tile__title">Picksell – European marketplace and payment system</h3>
-              </div>
-            </a>
+            <button type="button" class="home-load-more" data-load-more="cases" hidden>Load more</button>
           </div>
 
-          <div class="folio-bento__row folio-bento__row--pair" data-reveal-stagger="0.12">
-            <a class="case-tile reveal" href="Logistic-platform" data-case-slug="post-ecosystem">
-              <figure class="case-tile__media">
-                <picture>
-                  <source type="image/webp" srcset="cases/Snaps/logistic.webp">
-                  <img src="cases/Snaps/logistic.png" alt="" width="1688" height="1407" decoding="async" loading="lazy">
-                </picture>
-                <figcaption class="sr-only">B2C, B2B, Logistics, App, Web</figcaption>
-              </figure>
-              <div class="case-tile__footer">
-                <h3 class="case-tile__title">Logistic ecosystem</h3>
-              </div>
-            </a>
-            <a class="case-tile reveal" href="Sayme" data-case-slug="sayme">
-              <figure class="case-tile__media">
-                <picture>
-                  <source type="image/webp" srcset="cases/Snaps/sayme.webp">
-                  <img src="cases/Snaps/sayme.png" alt="" width="2800" height="1600" decoding="async" loading="lazy">
-                </picture>
-                <figcaption class="sr-only">B2C, Identity, App, 0 → 1</figcaption>
-              </figure>
-              <div class="case-tile__footer">
-                <h3 class="case-tile__title">Sayme – video presents from talents</h3>
-              </div>
-            </a>
+          <div class="home-col home-col--posts">
+            <div class="home-section-bar">
+              <span class="home-feeds__label">Posts</span>
+            </div>
+            <div class="home-col__scroll" data-feed-scroll="posts">
+              <div class="home-col__list" data-feed-list="posts"></div>
+            </div>
+            <button type="button" class="home-load-more" data-load-more="posts" hidden>Load more</button>
           </div>
+        </div>
+      </div>
+    </section>
 
-          <div class="folio-bento__row folio-bento__row--asymmetric" data-reveal-stagger="0.12">
-            <article class="case-tile reveal" data-case-slug="illustrations">
-              <figure class="case-tile__media">
-                <video
-                  class="case-tile__video"
-                  width="1920"
-                  height="1080"
-                  muted
-                  playsinline
-                  webkit-playsinline
-                  loop
-                  autoplay
-                  preload="none"
-                  poster="cases/Snaps/illustrations.png"
-                  data-src="cases/Snaps/illustrations.mp4"
-                  aria-hidden="true"
-                ></video>
-                <figcaption class="sr-only">Illustrations, Motion Design</figcaption>
-              </figure>
-              <div class="case-tile__footer">
-                <h3 class="case-tile__title">Illustrations pack for error states</h3>
-              </div>
-            </article>
-            <a class="case-tile reveal" href="Edstore" data-case-slug="edstore">
-              <figure class="case-tile__media case-tile__media--stroke">
-                <picture>
-                  <source type="image/webp" srcset="cases/Snaps/edstore.webp">
-                  <img src="cases/Snaps/edstore.png" alt="" width="3024" height="3024" decoding="async" loading="lazy">
-                </picture>
-                <figcaption class="sr-only">B2C, Edtech, App</figcaption>
-              </figure>
-              <div class="case-tile__footer">
-                <h3 class="case-tile__title">Edstore - Micro-learning App</h3>
-              </div>
-            </a>
-          </div>
-        </section>
+    <section class="home-about" id="about" aria-labelledby="about-heading">
+      <h2 class="sr-only" id="about-heading">About</h2>
+      <p class="home-section-title" aria-hidden="true">About</p>
 
-        <section class="folio-card folio-card--about" id="about" aria-labelledby="about-heading">
-          <h2 class="sr-only" id="about-heading">About</h2>
-          <figure class="folio-about__photo reveal">
+      <div class="home-about__split">
+        <div class="home-about__lead">
+          <p class="home-about__story">
+            I combine hands-on product design with experience leading complex, cross-functional initiatives—from product strategy and 0→1 exploration to high-fidelity execution and scalable systems
+          </p>
+          <figure class="home-about__photo">
             <video
-              class="about__video"
+              class="about__video home-about__video"
               width="1920"
               height="864"
               muted
@@ -379,98 +311,171 @@
               aria-hidden="true"
             ></video>
           </figure>
-          <div class="folio-about__copy">
-            <p class="folio-about__story reveal">I combine hands-on product design with experience leading complex, cross-functional initiatives—from product strategy and 0→1 exploration to high-fidelity execution and scalable systems.</p>
-          </div>
-        </section>
-
-        <section class="folio-card folio-card--experience" id="experience" aria-label="Experience">
-            <ol class="experience-list" data-reveal-stagger="0.16">
-              <li class="experience-item reveal">
-                <p class="experience-item__company">Pochta.tech</p>
-                <div class="experience-item__meta">
-                  <p class="experience-item__role">Art Director → Product Design Lead</p>
-                  <p class="experience-item__dates">2024 — 2026</p>
-                </div>
-              </li>
-              <li class="experience-item reveal">
-                <p class="experience-item__company">Mish</p>
-                <div class="experience-item__meta">
-                  <p class="experience-item__role">Art Director → Product Design Lead</p>
-                  <p class="experience-item__dates">2018 — 2024</p>
-                </div>
-              </li>
-              <li class="experience-item reveal">
-                <p class="experience-item__company">Neuron Digital</p>
-                <div class="experience-item__meta">
-                  <p class="experience-item__role">Senior Designer</p>
-                  <p class="experience-item__dates">2018</p>
-                </div>
-              </li>
-              <li class="experience-item reveal">
-                <p class="experience-item__company">Artify agency</p>
-                <div class="experience-item__meta">
-                  <p class="experience-item__role">Senior Designer</p>
-                  <p class="experience-item__dates">2017</p>
-                </div>
-              </li>
-              <li class="experience-item experience-item--muted reveal">
-                <p class="experience-item__company">Others &amp; Freelance</p>
-                <div class="experience-item__meta">
-                  <p class="experience-item__role">Junior / Mid-level Designer</p>
-                  <p class="experience-item__dates">2014 - 2017</p>
-                </div>
-              </li>
-            </ol>
-        </section>
-
-        <div class="folio-contact-scene">
-          <section class="folio-contact" id="contact" aria-labelledby="contact-heading">
-            <h2 class="sr-only" id="contact-heading">Contact</h2>
-            <a class="folio-contact__email reveal" href="mailto:ivan.krestov.21@gmail.com">
-              <span class="folio-contact__email-label">ivan.krestov.21@gmail.com</span>
-              <svg class="folio-contact__email-arrow" width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <path d="M29.6567 12.6863L40.9704 24L29.6567 35.3137L28.2425 33.8995L34.5933 26.1532L7.99988 25.0606V22.9393L34.5933 21.9105L28.2425 14.1005L29.6567 12.6863Z" fill="currentColor"/>
-              </svg>
-            </a>
-            <div class="folio-contact__columns">
-              <div class="folio-contact__actions" data-reveal-stagger="0.2">
-                <a class="btn btn--secondary reveal" href="https://www.linkedin.com/in/cofanota/" target="_blank" rel="noopener noreferrer">
-                  <span class="btn__label">LinkedIn</span>
-                  <span class="btn__icon" aria-hidden="true">
-                    <span class="btn__icon-svg btn__icon-svg--linkedin"></span>
-                  </span>
-                </a>
-                <a class="btn btn--secondary reveal" href="https://t.me/ivancross" target="_blank" rel="noopener noreferrer">
-                  <span class="btn__label">Telegram</span>
-                  <span class="btn__icon" aria-hidden="true">
-                    <span class="btn__icon-svg btn__icon-svg--send"></span>
-                  </span>
-                </a>
-              </div>
-              <p class="folio-contact__closing reveal">
-                Feel free to DM,<br>
-                always happy to talk
-              </p>
-            </div>
-          </section>
-
-          <div class="folio-desk" aria-hidden="true">
-            <img class="folio-desk__img folio-desk__img--light" src="assets/images/desk-setup-light.png?v=20260915v" alt="" width="1024" height="328" decoding="async">
-            <img class="folio-desk__img folio-desk__img--dark" src="assets/images/desk-setup-dark.png?v=20260915v" alt="" width="1024" height="328" decoding="async">
-          </div>
         </div>
 
+        <div class="home-about__experience">
+          <ol class="home-experience" aria-label="Experience">
+            <li class="home-experience__item">
+              <p class="home-experience__company">Pochta.tech</p>
+              <div class="home-experience__footer">
+                <p class="home-experience__role">B2C Design Lead → Product Design Lead</p>
+                <p class="home-experience__dates">2024 — 2026</p>
+              </div>
+            </li>
+            <li class="home-experience__item">
+              <p class="home-experience__company">Mish</p>
+              <div class="home-experience__footer">
+                <p class="home-experience__role">Art Director → Product Design Lead</p>
+                <p class="home-experience__dates">2018 — 2024</p>
+              </div>
+            </li>
+            <li class="home-experience__item">
+              <p class="home-experience__company">Neuron Digital</p>
+              <div class="home-experience__footer">
+                <p class="home-experience__role">Senior Designer</p>
+                <p class="home-experience__dates">2018</p>
+              </div>
+            </li>
+            <li class="home-experience__item">
+              <p class="home-experience__company">Artify agency</p>
+              <div class="home-experience__footer">
+                <p class="home-experience__role">Senior Designer</p>
+                <p class="home-experience__dates">2017</p>
+              </div>
+            </li>
+            <li class="home-experience__item home-experience__item--muted">
+              <p class="home-experience__company">Others &amp; Freelance</p>
+              <div class="home-experience__footer">
+                <p class="home-experience__role">Junior / Mid-level Designer</p>
+                <p class="home-experience__dates">2014 - 2017</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <div class="folio-contact-scene">
+      <div class="home-contact" id="contact">
+        <p class="home-section-title" aria-hidden="true">Contact</p>
+        <div class="home-contact__grid">
+          <div class="home-contact__email-col">
+            <a class="home-contact__email" href="mailto:ivan.krestov.21@gmail.com">
+              <span>ivan.krestov.21@gmail.com</span>
+              <img src="assets/images/arrow-right.svg" alt="" width="48" height="48">
+            </a>
+          </div>
+          <div class="home-contact__links">
+            <a class="home-contact__link home-contact__link--email" href="mailto:ivan.krestov.21@gmail.com">
+              <span class="home-contact__link-label">ivan.krestov.21@gmail.com</span>
+              <span class="home-contact__link-icon home-contact__link-icon--email" aria-hidden="true"></span>
+            </a>
+            <a class="home-contact__link" href="https://www.linkedin.com/in/cofanota/" target="_blank" rel="noopener noreferrer">
+              <span class="home-contact__link-label">Linkedin</span>
+              <span class="home-contact__link-icon home-contact__link-icon--linkedin" aria-hidden="true"></span>
+            </a>
+            <a class="home-contact__link" href="https://t.me/ivancross" target="_blank" rel="noopener noreferrer">
+              <span class="home-contact__link-label">Telegram</span>
+              <span class="home-contact__link-icon home-contact__link-icon--send" aria-hidden="true"></span>
+            </a>
+            <p class="home-contact__closing">Open to full-time<br>Staff and Lead roles</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="folio-desk" aria-hidden="true">
+        <img
+          class="folio-desk__img folio-desk__img--light"
+          data-theme-src="light"
+          data-src="assets/images/FooterLight.webp"
+          alt=""
+          loading="lazy"
+          width="3840"
+          height="1232"
+          decoding="async"
+        >
+        <img
+          class="folio-desk__img folio-desk__img--dark"
+          data-theme-src="dark"
+          data-src="assets/images/FooterDark.webp"
+          alt=""
+          loading="lazy"
+          width="3840"
+          height="1232"
+          decoding="async"
+        >
       </div>
     </div>
   </main>
 
-  <script src="js/theme.js?v=20260926footer"></script>
-  <script src="js/navigation.js?v=20261027tools"></script>
-        <script src="js/cases-content.js?v=20261108media"></script>
-  <script src="js/reveal.js?v=20260830d"></script>
-  <script src="js/hero-intro.js?v=20260915f"></script>
-  <script src="js/about-media.js?v=20261108media"></script>
-  <script src="js/cursor.js?v=20260924all"></script>
+  <div class="post-reader" data-post-reader hidden>
+    <button
+      type="button"
+      class="post-reader__scrim"
+      data-post-scrim
+      aria-label="Close post"
+    ></button>
+    <div
+      class="post-reader__stage"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="post-reader-title"
+    >
+      <aside class="post-reader__rail" aria-label="Other posts">
+        <button
+          type="button"
+          class="post-reader__back"
+          data-post-back
+          aria-label="Back"
+        >
+          <svg class="post-reader__back-icon" width="17" height="12" viewBox="0 0 17 12" fill="none" aria-hidden="true" focusable="false"><path d="M5.65686 0L0 5.65685L5.65686 11.3137L6.36396 10.6066L3.18858 6.73344L16.4853 6.18719V5.12653L3.18858 4.61212L6.36396 0.707107L5.65686 0Z" fill="currentColor"/></svg>
+          <span>Back</span>
+        </button>
+        <div class="post-reader__rail-scroll" data-post-others></div>
+      </aside>
+      <aside
+        class="post-reader__panel"
+        data-post-panel
+        aria-labelledby="post-reader-title"
+        tabindex="-1"
+      >
+        <div class="post-reader__scroll" data-post-scroll>
+          <header class="post-reader__head">
+            <h1 class="post-reader__title" id="post-reader-title" data-post-title></h1>
+            <p class="post-reader__tags" data-post-tags></p>
+          </header>
+          <div class="post-reader__body" data-post-body></div>
+          <div class="post-reader__footer">
+            <div class="post-reader__outreach">
+              <p class="post-reader__outreach-title">Let's work on your product's next chapter</p>
+            </div>
+            <div class="post-reader__links">
+              <a class="home-contact__link" href="mailto:ivan.krestov.21@gmail.com">
+                <span class="home-contact__link-label">ivan.krestov.21@gmail.com</span>
+                <span class="home-contact__link-icon home-contact__link-icon--email" aria-hidden="true"></span>
+              </a>
+              <a class="home-contact__link" href="https://www.linkedin.com/in/cofanota/" target="_blank" rel="noopener noreferrer">
+                <span class="home-contact__link-label">Linkedin</span>
+                <span class="home-contact__link-icon home-contact__link-icon--linkedin" aria-hidden="true"></span>
+              </a>
+              <a class="home-contact__link" href="https://t.me/ivancross" target="_blank" rel="noopener noreferrer">
+                <span class="home-contact__link-label">Telegram</span>
+                <span class="home-contact__link-icon home-contact__link-icon--send" aria-hidden="true"></span>
+              </a>
+            </div>
+            <div class="post-reader__more" aria-label="Other posts">
+              <div class="post-strip post-reader__more-scroll" data-post-others-mobile></div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script src="js/theme.js?v=20261207reveal"></script>
+  <script src="js/about-media.js?v=20261207pub"></script>
+  <script src="js/home-2027.js?v=20261207desk"></script>
+  <script src="js/reveal.js?v=20261207autotext"></script>
+  <script src="js/cursor.js?v=20261207pub"></script>
 </body>
 </html>

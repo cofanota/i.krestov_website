@@ -1,49 +1,39 @@
-// Format: header fields below → story summary → sections [id] with Problem / Research / Iterations / Outcome
+// Format: header fields below → sections [id] → # title → one text, from problem to solution
 // Site reads meta.json; keep this file in sync when editing copy.
 // Do not add manual line breaks — browser wraps via text-wrap: pretty
 // Text blocks have no pictures until layout assets are ready.
 
-//description: Sayme connects talents with their fans on a single platform, where users can ask a talent of their choice to record a personalized video gift
-//tags: B2C,Entertainment,Web
+//description: Sayme is a marketplace where fans order a personalized video gift from a creator they choose. It had to be cheap to produce and still feel cool. I designed it solo in three months.
+//tags: B2C,Identity,App,0 → 1
 
-//My role: Hands-on delivery
+//My role: Individual contributor
 //scope: Discovery → User flow map → Brand Guidelines → Flows creation
 //team: Solo designer
-//duration: Solo designer
-
-//story: Discovery — Clients could find the right talent and see the price, delivery time, and expected result before ordering. Video profiles and a short flow kept that path simple.
-//story: Creator workflow — Talents handled incoming requests, recording, delivery, and earnings in one workspace, from the first task through client review.
-//story: Two apps — Separate client and talent experiences shared navigation, patterns, and a compact component system built for React Native.
-
-
-[shared-architecture]
-## Shared Architecture for Two Apps
-
-//problem: The MVP required separate client and talent experiences while keeping design and development effort manageable.
-//research: We compared both user journeys and identified shared navigation, interface patterns, and reusable components.
-//iterations: We created a compact component system and cross-platform architecture optimized for React Native.
-//outcome: Two distinct experiences built from one consistent foundation, reducing complexity and making the product easier to scale.
-
-//gallery: shared-orders.png, shared-talents.png, shared-balance.png
-
+//duration: 3 months to a launch-ready version
 
 [discovery-to-order]
-## From Discovery to Order
+# A short path from creator to order
 
-//problem: Clients needed to quickly find the right talent and understand the price, delivery time, and expected result without navigating a complex marketplace.
-//research: We mapped the key decision points in the customer journey and defined the minimum information required before placing an order.
-//iterations: We introduced video profile cards, tag-based recommendations, clear pricing, estimated delivery times, and a focused ordering flow.
-//outcome: A simple path from talent discovery to ordering a personalized video, without overbuilding the MVP with a complex content feed.
+Clients needed to find the right creator and know what to expect before ordering, without a complex marketplace. I mapped the key decisions and kept only what supports them: video profile cards, the price and estimated delivery time on the creator’s page, and one focused order flow.
+
+The home feed suggests creators based on the client’s preferred tags. To keep the MVP lean, we deliberately avoided complex content feeds and relied on the first creators to bring organic traffic.
 
 //gallery: discover-promo.png, discover-record.png, discover-empty.png
 
-
 [creator-workflow]
-## End-to-End Creator Workflow
+# The whole order in one workspace
 
-//problem: Talents needed to manage incoming requests, record videos, deliver orders, and track earnings without switching between multiple tools.
-//research: We mapped the complete creator workflow and prioritized the actions required to fulfil an order quickly.
-//iterations: We designed a task-based dashboard, in-app video recording, client review, order management, ratings, and billing tools.
-//outcome: A single workspace where talents could complete the entire order cycle with minimal effort.
+Creators had to handle requests, recording, delivery and earnings without switching tools. I brought it all into one workspace, with a home feed built around client tasks and incoming orders.
+
+Simple, unedited videos can be recorded right in the app, where pure black panels adjust the screen to fit the video format. Each task goes through client review, which adds to the creator’s rating. Rewards, ratings and reviews are in one place, along with basic analytics and billing.
 
 //gallery: creator-login.png, creator-profile.png, creator-record.png
+
+[shared-architecture]
+# Two apps from one set of components
+
+Clients and creators needed separate apps, but the budget was small. Together with the client, I decided to reuse as many components as possible in a cross-platform React Native product.
+
+The challenge was not only to use few components, but also to find a flow architecture that works for both sides. I compared the two journeys and identified what they share, then built common navigation, patterns and a compact component system. Both apps stayed consistent and manageable to build.
+
+//gallery: shared-orders.png, shared-talents.png, shared-balance.png

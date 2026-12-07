@@ -14,6 +14,13 @@ html {
   background-color: #eae7e4;
 }
 
+/* ≥1920: scale the whole rem layout from the 1920 design so column proportions hold */
+@media (min-width: 1920px) {
+  html {
+    font-size: calc(100vw / 120);
+  }
+}
+
 html[data-theme="dark"] {
   color-scheme: dark;
   background-color: #100f0f;

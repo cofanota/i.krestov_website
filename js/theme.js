@@ -35,7 +35,8 @@
     if (
       theme === "light" &&
       body &&
-      body.getAttribute("data-page") === "case"
+      body.getAttribute("data-page") === "case" &&
+      !body.classList.contains("page--case-2027")
     ) {
       color = "#ffffff";
     }
@@ -184,6 +185,58 @@
     });
   }
 
+  /* New theme grows as a circle from the toggle out to the far corner */
+  var REVEAL_MS = 600;
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  function revealTheme(origin, theme) {
+    var canReveal =
+      typeof document.startViewTransition === "function" &&
+      !reduceMotion.matches &&
+      currentTheme() !== theme;
+
+    if (!canReveal) {
+      setTheme(theme, true);
+      return;
+    }
+
+    if (!document.getElementById("theme-reveal-style")) {
+      var style = document.createElement("style");
+      style.id = "theme-reveal-style";
+      style.textContent =
+        "::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal;}";
+      document.head.appendChild(style);
+    }
+
+    var box = origin.getBoundingClientRect();
+    var x = box.left + box.width / 2;
+    var y = box.top + box.height / 2;
+    var radius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y)
+    );
+
+    var transition = document.startViewTransition(function () {
+      setTheme(theme, true);
+    });
+
+    transition.ready.then(function () {
+      document.documentElement.animate(
+        {
+          clipPath: [
+            "circle(0px at " + x + "px " + y + "px)",
+            "circle(" + radius + "px at " + x + "px " + y + "px)"
+          ]
+        },
+        {
+          duration: REVEAL_MS,
+          easing: "cubic-bezier(0.65, 0, 0.35, 1)",
+          pseudoElement: "::view-transition-new(root)"
+        }
+      );
+    }).catch(function () {});
+  }
+
   function init() {
     applyTheme(resolveTheme());
 
@@ -195,7 +248,7 @@
           return;
         }
 
-        setTheme(segment.getAttribute("data-theme-value"), true);
+        revealTheme(segment, segment.getAttribute("data-theme-value"));
       });
     });
 

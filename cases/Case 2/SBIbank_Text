@@ -1,10 +1,10 @@
-// Format: header fields below → story summary → sections [id] with Problem / Research / Iterations / Outcome
+// Format: header fields below → sections [id] → # title → one text, from problem to solution
 // Site reads meta.json; keep this file in sync when editing copy.
 // Do not add manual line breaks — browser wraps via text-wrap: pretty
 // Text blocks have no pictures until layout assets are ready.
 
-//description: Family banking with separate parent and child banking apps. Where single user can act in multiple roles within the app
-//tags: B2C,Fintech,App
+//description: Families share money, but not all of it. SBI Bank is family banking in two native apps, one for parents and one for children, and I led the design from discovery to launch.
+//tags: Fintech,Banking,B2C,App
 
 //My role: Led design team, art direction, product strategy, and core concepts
 //scope: Discovery →  Core App MVP → Child App MVP →  Launch + Support
@@ -13,50 +13,45 @@
 
 //cta: Behance https://www.behance.net/gallery/88998169/svoj-krug-ot-SBI-Bank
 
-//story: Parent app — Native iOS and Android apps separated family money from personal accounts. Blue marked shared finances and neutral marked personal ones, so owners could control family spending while each member kept their own.
-//story: Child app — The child app stayed savings-first: a goal-based piggy bank, tasks, and history. It taught money in small steps, and a parent could not open a child’s savings without permission.
-//story: Full bank — Single users still needed a complete bank, so ordering a card, payments, deposits, loans, and loyalty lived in the same product as the family roles.
-
-
 [two-apps]
-## Two Apps, One Banking System
+# Two native apps in six months
 
-//problem: The team had to deliver native parent and child apps, including the complete banking core, within a reduced MVP timeline.
-//research: We prioritized essential scenarios and identified reusable patterns across accounts, cards, transactions, payments, and family features.
-//iterations: We built a shared design foundation while adapting navigation, content, and functionality to each audience.
-//outcome: Two connected native apps with a consistent product language, released in six months instead of the initially planned eight.
+We had to deliver two fully native apps on iOS and Android on a shortened timeline: a parent app with the full banking core inside, and a separate child app. We put the essential scenarios first and looked for what both apps could share across accounts, cards, transactions and payments.
+
+One design foundation, with navigation and content adapted to each audience, got both apps released in six months instead of eight. I worked from the client’s office and led a remote team of product designers, illustrators and motion designers.
 
 //gallery: two-apps-child.png, two-apps-family.png, two-apps-savings.png
 
-
 [family-finances]
-## Family and Personal Finances
+# Family and personal money, clearly apart
 
-//problem: Parents needed to manage shared family money without mixing it with their personal accounts, while different family members required different levels of access.
-//research: We mapped family roles, permissions, spending scenarios, and the needs of both family and single users.
-//iterations: We separated family and personal finances through account structure, permissions, and color-coded interfaces.
-//outcome: A clear family banking model where owners could control shared spending while each member retained access to their own finances.
+Parents needed to manage shared money without mixing it with their own, and each family member needed different access. We separated the two with account structure, permissions and color: blue for family, neutral for personal.
+
+The family owner controls spending and child accounts, while other parents manage their own finances. Family avatars on the home screen show each member’s status and alerts. The bank has Japanese roots, so we added a small Easter egg in the center of the screen: a shortcut for moving money between personal and family accounts.
 
 //gallery: child-cards.png, family-account.png, personal-account.png
 
-
 [banking-children]
-## Banking for Children
+# A piggy bank that teaches children to save
 
-//problem: The child app needed to teach financial responsibility without becoming too complex, restrictive, or dependent on constant parental control.
-//research: We explored via survey how parents introduced money to children and found different needs across age groups.
-//iterations: We designed rewarded tasks, goal-based piggy banks, child-friendly copy, and age-appropriate controls with parental approval.
-//outcome: A savings-first experience that gave children more independence while keeping parents informed and in control.
+Children needed to learn how money works without constant parental control, and our survey of parents showed that needs change with age. I came up with a goal-based piggy bank: a child saves for a dream toy, and parents add small rewarded tasks to help them get there. Older teens can learn how deposits work and save toward larger purchases.
+
+Children have a say too. They can decline a task, and a parent can’t open the piggy bank without the child’s permission. All copy uses simple language, with no banking jargon. Parents were interested because the feature helped them learn more about what their child likes.
 
 //gallery: child-theme.png, child-piggy.png, child-task.png
 
-
 [payment-scenarios]
-## Complex Payment Scenarios
+# One structure for payments and transfers
 
-//problem: The bank supported a wide range of service providers, many of which returned inconsistent or unstructured payment data.
-//research: We analyzed key payment types, repeat-payment behavior, provider requirements, and common input patterns.
-//iterations: We introduced adaptive local forms, autocomplete, recent-activity templates, and a consistent structure across payment and transfer flows.
-//outcome: A scalable payment experience that supported diverse providers while remaining predictable and easy to use.
+The bank supported a wide range of service payments, from internet to taxes and utilities, and some providers returned unstructured data. We built a local form builder to show their forms correctly and kept one layout across payments and transfers.
+
+To cut down on typing, the app suggests matches as people enter a number and creates payment templates from their recent activity.
 
 //gallery: payment-done.png, payment-transfer.png, payment-templates.png
+
+[full-bank]
+# A complete bank for single users too
+
+Not every customer banks as a family, so single users needed a complete bank too. We designed everything from ordering a card to payments, deposits, loans and loyalty in the same product as the family roles.
+
+Everyday details got the same attention: quick card limits and settings, history filters that adapt to the current screen, a deposit calculator with a dynamic interest rate preview, and support for NFC wearables.

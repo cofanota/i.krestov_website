@@ -1,0 +1,70 @@
+Tokens power.
+
+How can product designers skip the routine part when starting a new project?
+
+Usually, we start by building a UI kit from scratch or using an external one. But either way, it takes a lot of time to prepare components before we actually start shaping the first screen.
+
+So it was clear to me that the answer should be somewhere in the design tokens approach.
+
+In the first generation of design tools, it was almost impossible to control tokens properly. Even the understanding of tokens was still forming back then. So building a solid design system was expensive, time-consuming, and required a lot of resources to control its usage.
+
+But the ice finally cracked.
+
+Since Figma launched Variables, I felt this could be the key. So I started experimenting with how deeply this tool could implement token logic based on atomic design principles.
+
+And surprise-surprise: now, even with some limitations, it’s possible to store just a few unique brand assets at the core variable level and reuse them across the whole system.
+
+How it works in general?
+
+Think of it as a few layers of data:
+
+Brand Tokens: 
+Font names, type scale, color palette split by brightness levels, size matrix. This alone is enough to dramatically change the look and feel of a project and cover around 80% of the tasks.
+
+Engine Tokens: 
+Grid, text styles, component colors, modes, and so on.
+This layer is based on Brand Tokens and splits them into independent parameters.
+
+For example:
+Light Mode / Color / Primary / Action / Hover 
+→ Color / Orange / Saturation Level 6
+
+Components:
+Buttons, labels, inputs — you name it.
+This layer requires precise work so every component listens to all the right parameters from Engine Tokens. But once it’s done, this is where the magic happens.
+
+How to put tokens system together?
+
+Brand level:
+I take my previous project and modify its Brand Tokens to fit the current one: colors from brand guidelines, typography, spacing, and so on.
+
+Engine level:
+Usually, there’s nothing to adjust here — it just works.
+
+Components:
+From time to time, I need to change how, let’s say, buttons respond to hovers. In that case, I only change 3 components using parameters I already have, or just pick one of the versions I created in a previous project.
+
+Pros:
+
+1) Time to market
+From 2 weeks on average to one day before the first dev-ready screen.
+Now you’re not setting up a new UI kit — you’re adjusting around 20 core parameters.
+2) Consistency
+All changes immediately apply to the whole component library. Spacing, corner radiuses, and fonts have a single source of truth.
+3) Lower RAM usage
+It’s annoying when a Figma file gets slow. Variables help reduce 50+ button variants from independent component states to around 5 actual differences.
+
+Cons:
+
+1) Complexity
+It takes time to understand the core concept and how it applies to different components. In some cases, you still need to adjust parts of the system.
+2) Dev mode is required
+For developers, it may be hard to read the system at first. Especially when plain white is no longer just FFFFFF, but something like Text / Primary.
+So you need to teach your devs how to work with it.
+
+How does it work in reality?
+
+For me, it solves most of the technical issues that usually cause inconsistency. It saves me time on rechecking paddings, picking the right button size, and other routine tasks. At this point, I’ve already completed 5 independent projects built with this methodology and saved around 1,000 routine hours.
+
+Futureproof:
+Tokens as a concept still feel very solid, even though tools and technologies have changed a lot over the last few years. The real question is: where else can we cut routine tasks for both designers and frontend engineers? And of course, tools and AI will have a word here.

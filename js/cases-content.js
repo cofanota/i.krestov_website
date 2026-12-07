@@ -9,6 +9,10 @@
   var VIDEO_EXT = /\.(mp4|webm|mov)$/i;
   var COMPACT_MEDIA = "(max-width: 63.9375rem)";
   var CASE_TITLE_FIT_MQ = "(min-width: 48rem)";
+  /* Inline so fill="currentColor" follows the theme (an <img> SVG cannot) */
+  var BACK_ICON_SVG =
+    '<svg class="{cls}" width="17" height="12" viewBox="0 0 17 12" fill="none" aria-hidden="true" focusable="false">' +
+    '<path d="M5.65686 0L0 5.65685L5.65686 11.3137L6.36396 10.6066L3.18858 6.73344L16.4853 6.18719V5.12653L3.18858 4.61212L6.36396 0.707107L5.65686 0Z" fill="currentColor"/></svg>';
 
   function siteUrl(path) {
     if (!path || /^(?:[a-z][a-z0-9+.-]*:|#)/i.test(path)) {
@@ -90,7 +94,7 @@
   }
 
   function fetchJson(url) {
-    return fetch(url, { cache: "no-store" }).then(function (res) {
+    return fetch(url).then(function (res) {
       if (!res.ok) {
         throw new Error("Failed to fetch " + url);
       }
@@ -99,7 +103,7 @@
   }
 
   function fetchText(url) {
-    return fetch(url, { cache: "no-store" }).then(function (res) {
+    return fetch(url).then(function (res) {
       if (!res.ok) {
         return "";
       }
@@ -623,243 +627,460 @@
     );
   }
 
-  function renderSplitSection(section) {
-    var beatsHtml = renderBeats(section.beats);
-    var imagesHtml = renderMediaRow(section.media);
-    var extraHtml = renderMediaRow(section.extraMedia);
-    var titleHtml =
-      '<h2 class="case-split__section-title">' +
-      escapeHtml(section.title || "") +
-      "</h2>";
+  function renderCase2027Rows(items) {
+    if (!items || !items.length) {
+      return "";
+    }
 
     return (
-      '<section class="case-split__card case-split__section reveal" id="' +
-      escapeHtml(section.id || "") +
+      '<div class="case-2027__rows">' +
+      items
+        .map(function (item) {
+          return (
+            '<div class="case-2027__row">' +
+            '<p class="case-2027__text">' +
+            escapeHtml(item.text || "") +
+            "</p>" +
+            (item.label
+              ? '<p class="case-2027__note">' + escapeHtml(item.label) + "</p>"
+              : "") +
+            "</div>"
+          );
+        })
+        .join("") +
+      "</div>"
+    );
+  }
+
+  function renderCase2027Section(id, title, rows) {
+    if (!rows || !rows.length) {
+      return "";
+    }
+
+    return (
+      '<section class="case-2027__section reveal" id="' +
+      escapeHtml(id || "") +
       '">' +
-      titleHtml +
-      beatsHtml +
-      imagesHtml +
-      extraHtml +
+      '<h2 class="case-2027__section-title">' +
+      escapeHtml(title || "") +
+      "</h2>" +
+      renderCase2027Rows(rows) +
       "</section>"
     );
   }
 
-  function renderCaseTitle(title) {
-    var words = String(title || "")
-      .trim()
-      .split(/\s+/)
-      .filter(Boolean);
-    var count = words.length > 1 ? 2 : 1;
+  function renderRailMedia(entry, kind, eager) {
+    var src = mediaSrc(entry);
+    if (!src) {
+      return "";
+    }
+
+    var width = mediaNumber(entry, "width", kind === "phone" ? 588 : 1024);
+    var height = mediaNumber(entry, "height", kind === "phone" ? 1236 : 580);
+    if (src.indexOf("/tiles/") !== -1) {
+      width = 1800;
+      height = 1800;
+    }
+    var loading = eager ? ' fetchpriority="high"' : ' loading="lazy"';
+
+    if (isVideoSrc(src)) {
+      var poster =
+        entry && typeof entry === "object" && entry.poster
+          ? ' poster="' + escapeHtml(siteUrl(entry.poster)) + '"'
+          : "";
+      return (
+        '<video class="case-2027__rail-video" width="' +
+        width +
+        '" height="' +
+        height +
+        '" muted playsinline webkit-playsinline loop autoplay preload="none"' +
+        poster +
+        ' data-src="' +
+        escapeHtml(siteUrl(src)) +
+        '" aria-hidden="true"></video>'
+      );
+    }
+
+    return renderPlainImg(
+      src,
+      "case-2027__rail-media",
+      'alt="" width="' + width + '" height="' + height + '" decoding="async"' + loading
+    );
+  }
+
+  function renderRailItem(entry, kind, eager) {
+    var media = renderRailMedia(entry, kind, eager);
+    if (!media) {
+      return "";
+    }
+
+    var itemClass =
+      "case-2027__rail-item case-split__zoom" +
+      (kind === "phone" ? " case-2027__rail-item--phone" : "") +
+      (kind === "white" ? " case-2027__rail-item--white" : "");
 
     return (
-      '<h1 class="case-split__title" data-title-words="' +
-      count +
-      '">' +
-      words
-        .map(function (word) {
-          return '<span class="case-split__title-word">' + escapeHtml(word) + "</span>";
+      '<figure class="' + itemClass + '">' + media + renderScaleButton() + "</figure>"
+    );
+  }
+
+  function chunkPairs(items) {
+    var rows = [];
+    var i;
+    for (i = 0; i < items.length; i += 2) {
+      rows.push(items.slice(i, i + 2));
+    }
+    return rows;
+  }
+
+  function renderRailPair(items) {
+    if (!items || !items.length) {
+      return "";
+    }
+    if (items.length === 1) {
+      return items[0];
+    }
+    return '<div class="case-2027__rail-pair">' + items.join("") + "</div>";
+  }
+
+  function pushMediaGroup(groups, media) {
+    if (!media || !media.images || !media.images.length) {
+      return;
+    }
+
+    var kind = media.type === "phone" ? "phone" : "shot";
+    var items = media.images
+      .map(function (entry) {
+        var src = mediaSrc(entry);
+        var itemKind = src && src.indexOf("/tiles/") !== -1 ? "shot" : kind;
+        return { entry: entry, kind: itemKind };
+      })
+      .filter(function (item) {
+        return mediaSrc(item.entry);
+      });
+
+    if (!items.length) {
+      return;
+    }
+
+    var phones = items.filter(function (item) {
+      return item.kind === "phone";
+    });
+    var shots = items.filter(function (item) {
+      return item.kind !== "phone";
+    });
+
+    // Phones can sit two-up; square tiles and wide screenshots stay one per row.
+    chunkPairs(phones).forEach(function (pair) {
+      groups.push({
+        mode: pair.length === 2 ? "pair" : "solo",
+        items: pair,
+      });
+    });
+    shots.forEach(function (item) {
+      groups.push({ mode: "solo", items: [item] });
+    });
+  }
+
+  function pushSoloSrc(groups, src, kind, extra) {
+    if (!src) {
+      return;
+    }
+    var entry = { src: src };
+    if (extra) {
+      Object.keys(extra).forEach(function (key) {
+        entry[key] = extra[key];
+      });
+    }
+    groups.push({
+      mode: "solo",
+      items: [{ entry: entry, kind: kind || "shot" }],
+    });
+  }
+
+  function collectRailGroups(meta) {
+    var hero = meta.hero || {};
+    var identity = meta.identity || {};
+    var spotlight = meta.spotlight || {};
+    var groups = [];
+    var eagerUsed = false;
+
+    function withEager() {
+      if (eagerUsed) {
+        return false;
+      }
+      eagerUsed = true;
+      return true;
+    }
+
+    if (spotlight.map) {
+      pushSoloSrc(groups, spotlight.map, "shot", { width: 2800, height: 1750 });
+    }
+
+    if (hero.cover && hero.cover !== leadCoverSrc(hero)) {
+      pushSoloSrc(groups, hero.cover, "shot", {
+        poster: hero.coverPoster || "",
+        width: hero.coverWidth,
+        height: hero.coverHeight,
+      });
+    }
+
+    // Metrics share a row with the picture next to them.
+    var partner = hero.mascot || spotlight.device;
+    var partnerItems = partner
+      ? [{ entry: { src: partner, width: 1, height: 1 }, kind: "white" }]
+      : [];
+    if (meta.score) {
+      groups.push({ mode: "score", score: meta.score, items: partnerItems });
+    } else if (partnerItems.length) {
+      groups.push({ mode: "solo", items: partnerItems });
+    }
+
+    pushSoloSrc(groups, hero.app, "shot");
+
+    var identityItems = [identity.qr, identity.nav]
+      .filter(Boolean)
+      .map(function (src) {
+        return {
+          entry: {
+            src: src,
+            poster: src === identity.nav ? identity.navPoster : "",
+            width: 1,
+            height: 1,
+          },
+          kind: "white",
+        };
+      });
+    if (identityItems.length) {
+      groups.push({
+        mode: identityItems.length === 2 ? "pair" : "solo",
+        items: identityItems,
+      });
+    }
+
+    if (meta.story) {
+      pushMediaGroup(groups, meta.story.media);
+    }
+
+    (meta.sections || []).forEach(function (section) {
+      pushMediaGroup(groups, section.media);
+      pushMediaGroup(groups, section.extraMedia);
+      pushMediaGroup(groups, section.trailingMedia);
+    });
+
+    return groups.map(function (group) {
+      return {
+        mode: group.mode,
+        score: group.score,
+        eager: withEager(),
+        items: group.items,
+      };
+    });
+  }
+
+  function renderRail(meta) {
+    var groups = collectRailGroups(meta);
+    if (!groups.length) {
+      return "";
+    }
+
+    return (
+      '<div class="case-2027__rail" data-reveal-stagger="0.08">' +
+      groups
+        .map(function (group) {
+          var figures = group.items.map(function (item, index) {
+            return renderRailItem(
+              item.entry,
+              item.kind,
+              group.eager && index === 0
+            );
+          });
+          if (group.mode === "score") {
+            figures.unshift(renderScore(group.score));
+          }
+          if (group.mode !== "solo") {
+            return renderRailPair(figures);
+          }
+          return figures.join("");
         })
-        .join(" ") +
-      "</h1>"
+        .join("") +
+      "</div>"
+    );
+  }
+
+  function leadCoverSrc(hero) {
+    if (!hero) {
+      return "";
+    }
+    if (hero.leadCover) {
+      return hero.leadCover;
+    }
+    if (hero.cover && !isVideoSrc(hero.cover)) {
+      return hero.cover;
+    }
+    return "";
+  }
+
+  /* Cover banners: high-quality WebP sizes (name-1200w.webp …) generated next to the PNG.
+     The PNG stays only as a fallback for browsers without WebP. */
+  var COVER_WIDTHS = [1200, 2000, 2800, 3600];
+
+  function coverSrcset(src, widths) {
+    var parts = String(src).split("?");
+    var path = parts[0];
+    if (!RASTER_EXT.test(path)) {
+      return "";
+    }
+    var stem = path.replace(RASTER_EXT, "");
+    return (widths || COVER_WIDTHS)
+      .map(function (w) {
+        return stem + "-" + w + "w.webp " + w + "w";
+      })
+      .join(", ");
+  }
+
+  function renderCoverPicture(src, widths, className, extraAttrs) {
+    var url = siteUrl(src);
+    var srcset = coverSrcset(url, widths);
+    var img = renderPlainImg(src, className, extraAttrs);
+    if (!srcset) {
+      return img;
+    }
+    return (
+      '<picture><source type="image/webp" sizes="100vw" srcset="' +
+      escapeHtml(srcset) +
+      '">' +
+      img +
+      "</picture>"
+    );
+  }
+
+  function renderCaseCover(hero) {
+    var src = leadCoverSrc(hero);
+    if (!src) {
+      return "";
+    }
+
+    var media;
+    if (isVideoSrc(src)) {
+      media =
+        '<video class="case-2027__cover-media" muted playsinline webkit-playsinline loop autoplay preload="none"' +
+        (hero.coverPoster
+          ? ' poster="' + escapeHtml(siteUrl(hero.coverPoster)) + '"'
+          : "") +
+        ' data-src="' +
+        escapeHtml(siteUrl(src)) +
+        '" aria-hidden="true"></video>';
+    } else {
+      media = renderCoverPicture(
+        src,
+        hero.coverWidths,
+        "case-2027__cover-media",
+        'alt="" width="4800" height="1280" decoding="async" fetchpriority="high"'
+      );
+    }
+
+    return (
+      '<figure class="case-2027__cover case-split__zoom reveal">' +
+      media +
+      renderScaleButton() +
+      "</figure>"
+    );
+  }
+
+  function behanceLinkHtml(href) {
+    if (!href) return "";
+    return (
+      '<a class="behance-chip" href="' +
+      escapeHtml(href) +
+      '" target="_blank" rel="noopener noreferrer" aria-label="Behance" data-behance-href="' +
+      escapeHtml(href) +
+      '"><img class="behance-chip__icon" src="' +
+      siteUrl("/assets/brand/behance-badge.svg") +
+      '" alt="" width="28" height="46"></a>'
     );
   }
 
   function renderCaseDetailSplit(meta) {
     var hero = meta.hero || {};
     var caseMeta = meta.meta || {};
-    var identity = meta.identity || {};
     var sections = meta.sections || [];
+    var labels = hero.labels || [];
 
-    var coverHtml = "";
-    if (hero.cover) {
-      if (isVideoSrc(hero.cover)) {
-        coverHtml =
-          '<video class="case-split__cover-video" width="1080" height="1350" muted playsinline webkit-playsinline loop autoplay preload="none"' +
-          (hero.coverPoster
-            ? ' poster="' + escapeHtml(siteUrl(hero.coverPoster)) + '"'
-            : "") +
-          ' data-src="' +
-          escapeHtml(siteUrl(hero.cover)) +
-          '" aria-hidden="true"></video>';
-      } else {
-        coverHtml = renderPlainImg(
-          hero.cover,
-          "case-split__cover-img",
-          'alt="" width="511" height="656" decoding="async" fetchpriority="high"'
-        );
-      }
-    }
-
-    var mascotHtml = hero.mascot
-      ? renderPlainImg(
-          hero.mascot,
-          "case-split__mascot-img",
-          'alt="" width="501" height="327" decoding="async"'
-        )
+    var tagsHtml = labels.length
+      ? '<p class="case-2027__tags">' +
+        escapeHtml(labels.join("  ")) +
+        "</p>"
       : "";
-
-    var appHtml = hero.app
-      ? wrapZoomable(
-          "case-split__app-shot",
-          isVideoSrc(hero.app)
-            ? '<video class="case-split__app-shot-img" muted playsinline webkit-playsinline loop autoplay preload="none" data-src="' +
-              escapeHtml(siteUrl(hero.app)) +
-              '" aria-hidden="true"></video>'
-            : '<div class="case-snapshot">' +
-              renderPlainImg(
-                hero.app,
-                "case-snapshot__img",
-                'alt="" width="1024" height="580" decoding="async"'
-              ) +
-              "</div>"
-        )
-      : "";
-
-    var navMedia = isVideoSrc(identity.nav)
-      ? '<video class="case-split__nav-shot-img" width="614" height="614" muted playsinline webkit-playsinline loop autoplay preload="none" data-src="' +
-        escapeHtml(siteUrl(identity.nav)) +
-        '" aria-hidden="true"></video>'
-      : renderPlainImg(
-          identity.nav,
-          "case-split__nav-shot-img",
-          'alt="" width="614" height="614" loading="lazy" decoding="async"'
-        );
-
-    var identityRow =
-      '<div class="case-split__identity-row" data-reveal-stagger="0.12">' +
-      wrapZoomable(
-        "case-split__tile reveal",
-        renderPlainImg(
-          identity.qr,
-          "case-split__tile-img",
-          'alt="" width="614" height="614" loading="lazy" decoding="async"'
-        )
-      ) +
-      wrapZoomable("case-split__card case-split__nav-shot reveal", navMedia) +
-      "</div>";
-
-    var sectionsHtml = sections
-      .map(function (section) {
-        var trailing = "";
-        if (section.trailingMedia) {
-          var trailingRow = renderMediaRow(section.trailingMedia);
-          trailing =
-            section.trailingMedia.type === "phone"
-              ? trailingRow
-              : '<div class="case-split__card case-split__media-card reveal">' +
-                trailingRow +
-                "</div>";
-        }
-        var prefix = section.id === "open-banking" ? identityRow : "";
-        return prefix + renderSplitSection(section) + trailing;
-      })
-      .join("");
-
-    var promo = hero.mosaic === "promo";
-    var mosaicTop =
-      !promo && (mascotHtml || appHtml)
-        ? renderScore(meta.score) + wrapZoomable("case-split__mascot", mascotHtml)
-        : "";
-    var mosaicSide = "";
-    if (promo) {
-      mosaicSide =
-        '<div class="case-split__mosaic-side">' +
-        '<div class="case-split__mosaic-top">' +
-        renderScore(meta.score) +
-        wrapZoomable("case-split__mascot", mascotHtml) +
-        "</div></div>";
-    } else if (mosaicTop || appHtml) {
-      mosaicSide =
-        '<div class="case-split__mosaic-side">' +
-        (mosaicTop
-          ? '<div class="case-split__mosaic-top">' + mosaicTop + "</div>"
-          : "") +
-        appHtml +
-        "</div>";
-    }
-    var coverFigure = wrapZoomable("case-split__cover", coverHtml);
-    var mosaicHtml = "";
-    if (coverFigure || mosaicSide) {
-      mosaicHtml =
-        '<div class="case-split__mosaic reveal' +
-        (promo
-          ? " case-split__mosaic--promo"
-          : mosaicSide
-            ? ""
-            : " case-split__mosaic--solo") +
-        '" id="overview">' +
-        (promo ? mosaicSide + coverFigure : coverFigure + mosaicSide) +
-        "</div>";
-    }
-
-    var leadCoverHtml = hero.leadCover
-      ? '<figure class="case-split__lead-cover reveal">' +
-        renderOptimizedImg(
-          hero.leadCover,
-          "case-split__lead-cover-img",
-          'alt="" width="4800" height="1280" decoding="async" fetchpriority="high"'
-        ) +
-        "</figure>"
-      : "";
-
-    var labelsHtml = (hero.labels || [])
-      .map(function (label) {
-        return "<li>" + escapeHtml(label) + "</li>";
-      })
-      .join("");
 
     var metaHtml =
-      '<dl class="case-split__meta">' +
-      '<div class="case-split__meta-row">' +
-      '<dt class="case-detail__meta-label">My role</dt>' +
-      '<dd class="case-split__meta-value">' +
+      '<dl class="case-2027__meta">' +
+      '<div class="case-2027__meta-row">' +
+      '<dt class="case-2027__meta-label">My role</dt>' +
+      '<dd class="case-2027__meta-value">' +
       escapeHtml(caseMeta.role || "") +
       "</dd></div>" +
-      '<div class="case-split__meta-row">' +
-      '<dt class="case-detail__meta-label">Scope</dt>' +
-      '<dd class="case-split__meta-value">' +
+      '<div class="case-2027__meta-row">' +
+      '<dt class="case-2027__meta-label">Scope</dt>' +
+      '<dd class="case-2027__meta-value">' +
       escapeHtml(caseMeta.scope || "") +
       "</dd></div>" +
-      '<div class="case-split__meta-row">' +
-      '<dt class="case-detail__meta-label">Team</dt>' +
-      '<dd class="case-split__meta-value">' +
+      '<div class="case-2027__meta-row">' +
+      '<dt class="case-2027__meta-label">Team</dt>' +
+      '<dd class="case-2027__meta-value">' +
       escapeHtml(caseMeta.team || "") +
       "</dd></div>" +
-      '<div class="case-split__meta-row">' +
-      '<dt class="case-detail__meta-label">Duration</dt>' +
-      '<dd class="case-split__meta-value">' +
+      '<div class="case-2027__meta-row">' +
+      '<dt class="case-2027__meta-label">Duration</dt>' +
+      '<dd class="case-2027__meta-value">' +
       escapeHtml(caseMeta.duration || "") +
       "</dd></div></dl>";
 
-    var storyHtml = renderStory(meta.story);
-    var spotlightHtml = renderSpotlight(meta);
-    var mainHtml = leadCoverHtml
-      ? leadCoverHtml + storyHtml + mosaicHtml + spotlightHtml + sectionsHtml
-      : mosaicHtml + storyHtml + spotlightHtml + sectionsHtml;
+    var storySections = "";
+    if (meta.story && meta.story.parts && meta.story.parts.length) {
+      storySections += renderCase2027Section(
+        "story",
+        meta.story.title || "Story",
+        meta.story.parts
+      );
+    }
+
+    storySections += sections
+      .map(function (section) {
+        return renderCase2027Section(
+          section.id || "",
+          section.title || "",
+          section.beats || []
+        );
+      })
+      .join("");
 
     return (
-      '<div class="case-split">' +
-      '<a class="btn btn--secondary case-split__back" href="/#cases">' +
-      '<span class="btn__icon" aria-hidden="true">' +
-      '<span class="btn__icon-svg btn__icon-svg--chevron-left"></span>' +
-      "</span>" +
-      '<span class="btn__label">Back</span>' +
-      "</a>" +
-      '<div class="case-split__intro reveal">' +
-      '<div class="case-split__brand">' +
-      renderCaseTitle(hero.title || meta.title) +
-      '<ul class="case-split__labels" aria-label="Tags">' +
-      labelsHtml +
-      "</ul></div>" +
-      '<div class="case-split__aside">' +
-      '<p class="case-split__description">' +
+      '<div class="case-2027">' +
+      renderCaseCover(hero) +
+      '<div class="case-2027__intro">' +
+      '<div class="case-2027__intro-top">' +
+      '<a class="case-2027__back" href="/#cases">' +
+      BACK_ICON_SVG.replace("{cls}", "case-2027__back-icon") +
+      "<span>Back</span></a>" +
+      '<div class="case-2027__brand reveal">' +
+      '<div class="case-2027__title-block">' +
+      '<h1 class="case-2027__title">' +
+      escapeHtml(hero.title || meta.title || "") +
+      "</h1>" +
+      tagsHtml +
+      "</div>" +
+      '<p class="case-2027__description">' +
       escapeHtml(hero.description || "") +
-      "</p>" +
+      "</p></div></div>" +
       metaHtml +
-      "</div></div>" +
-      '<div class="case-split__main">' +
-      mainHtml +
-      "</div></div>"
+      behanceLinkHtml(meta.behance) +
+      "</div>" +
+      '<div class="case-2027__story">' +
+      storySections +
+      "</div>" +
+      renderRail(meta) +
+      "</div>"
     );
   }
 
@@ -1388,6 +1609,141 @@
   }
 
   var touchScaleMq = window.matchMedia("(hover: none), (pointer: coarse)");
+  var caseDesktopScrollMq = window.matchMedia("(min-width: 48.0625rem)");
+
+  function syncCaseHeaderOffset(root) {
+    var shell = root.querySelector(".case-2027");
+    var header = document.querySelector(".site-header");
+    if (!shell || !header) {
+      return;
+    }
+    shell.style.setProperty(
+      "--case-header-offset",
+      Math.ceil(header.getBoundingClientRect().height) + "px"
+    );
+  }
+
+  function bindCaseColumnScroll(root) {
+    var shell = root.querySelector(".case-2027");
+    var columns = root.querySelectorAll(
+      ".case-2027__intro, .case-2027__story, .case-2027__rail"
+    );
+    var title = root.querySelector(".case-2027__title");
+    var header = document.querySelector(".site-header");
+    var page = document.body;
+    if (!shell || !header) {
+      return;
+    }
+
+    syncCaseHeaderOffset(root);
+
+    if (root.dataset.caseScrollBound === "true") {
+      return;
+    }
+    root.dataset.caseScrollBound = "true";
+    window.addEventListener(
+      "resize",
+      function () {
+        syncCaseHeaderOffset(root);
+      },
+      { passive: true }
+    );
+
+    /* While scrolling, media gliding under a still cursor must not trigger the hover
+       zoom: it pulses each picture and makes the videos flicker. */
+    var scrollIdle = 0;
+    document.addEventListener(
+      "scroll",
+      function () {
+        if (!scrollIdle) {
+          shell.classList.add("is-scrolling");
+        }
+        window.clearTimeout(scrollIdle);
+        scrollIdle = window.setTimeout(function () {
+          scrollIdle = 0;
+          shell.classList.remove("is-scrolling");
+        }, 160);
+      },
+      { capture: true, passive: true }
+    );
+
+    var cover = shell.querySelector(".case-2027__cover");
+    var mark = header.querySelector(".site-header__brand-img");
+    if (!cover || !window.SnapHeader) {
+      return;
+    }
+
+    var docked = false;
+
+    function setDocked(on) {
+      docked = on;
+      shell.classList.toggle("is-cover-docked", on);
+      if (!title) {
+        return;
+      }
+      if (on) {
+        title.setAttribute("role", "button");
+        title.tabIndex = 0;
+        title.setAttribute("aria-label", "Show cover");
+      } else {
+        title.removeAttribute("role");
+        title.removeAttribute("tabindex");
+        title.removeAttribute("aria-label");
+      }
+    }
+
+    /* Only the cover travels. The header mark gives a little as it lands. */
+    function nudgeMark(open) {
+      return function () {
+        if (!mark) {
+          return [];
+        }
+        return [
+          mark.animate(
+            [
+              { transform: "none", offset: 0 },
+              { transform: "none", offset: 0.2, easing: "ease-in-out" },
+              {
+                transform: "translate3d(0, " + (open ? 2 : -2) + "px, 0) scale(0.98)",
+                offset: 0.58,
+                easing: "ease-in-out",
+              },
+              { transform: "none", offset: 1 },
+            ],
+            { duration: 620 }
+          ),
+        ];
+      };
+    }
+
+    var snap = window.SnapHeader.create({
+      page: page,
+      header: header,
+      panel: cover,
+      mover: shell,
+      columns: ".case-2027__intro, .case-2027__story, .case-2027__rail",
+      allowed: function () {
+        return caseDesktopScrollMq.matches;
+      },
+      setDocked: setDocked,
+      prepare: nudgeMark,
+    });
+
+    if (title) {
+      title.addEventListener("click", function () {
+        if (docked) {
+          snap.toTop();
+        }
+      });
+      title.addEventListener("keydown", function (event) {
+        if (!docked || (event.key !== "Enter" && event.key !== " ")) {
+          return;
+        }
+        event.preventDefault();
+        snap.toTop();
+      });
+    }
+  }
 
   function bindImageScale(root) {
     var containers = root.querySelectorAll(
@@ -1456,20 +1812,16 @@
     var track = carousel.querySelector(".case-score__track");
     var slides = carousel.querySelectorAll(".case-score__slide");
     var marks = carousel.querySelectorAll(".case-score__meter-mark");
-    if (!track || slides.length < 2) {
-      return;
-    }
-
     var index = 0;
     var timer = 0;
+    var visible = false;
+    var held = false;
     var intervalMs = 2000;
     var reducedMq = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     function setSlide(nextIndex) {
       index = (nextIndex + slides.length) % slides.length;
-      var width = carousel.clientWidth;
-      carousel.style.setProperty("--score-slide-w", width + "px");
-      track.style.transform = "translateX(-" + index * width + "px)";
+      track.style.transform = "translateX(-" + index * 100 + "%)";
       marks.forEach(function (mark, markIndex) {
         mark.classList.toggle("is-active", markIndex === index);
       });
@@ -1478,62 +1830,48 @@
       });
     }
 
-    function play() {
-      stop();
-      if (reducedMq.matches || slides.length < 2) {
-        return;
-      }
-      timer = window.setInterval(function () {
-        setSlide(index + 1);
-      }, intervalMs);
-    }
-
-    function stop() {
-      if (timer) {
-        window.clearInterval(timer);
-        timer = 0;
+    // Runs only while on screen and not hovered or focused.
+    function sync() {
+      window.clearInterval(timer);
+      timer = 0;
+      if (visible && !held && !reducedMq.matches) {
+        timer = window.setInterval(function () {
+          setSlide(index + 1);
+        }, intervalMs);
       }
     }
 
-    function step(delta) {
-      setSlide(index + delta);
-      play();
+    function hold(on) {
+      return function () {
+        held = on;
+        sync();
+      };
     }
 
-    requestAnimationFrame(function () {
-      setSlide(0);
-      play();
-    });
-
-    window.addEventListener("resize", function () {
-      setSlide(index);
-    });
-
-    if (typeof ResizeObserver === "function") {
-      new ResizeObserver(function () {
-        setSlide(index);
-      }).observe(carousel);
-    }
+    setSlide(0);
 
     carousel.querySelectorAll("[data-score-dir]").forEach(function (button) {
-      button.addEventListener("click", function (event) {
-        event.preventDefault();
-        event.stopPropagation();
-        step(parseInt(button.getAttribute("data-score-dir"), 10) || 0);
+      button.addEventListener("click", function () {
+        setSlide(index + Number(button.getAttribute("data-score-dir")));
+        sync();
       });
     });
 
-    carousel.addEventListener("mouseenter", stop);
-    carousel.addEventListener("mouseleave", play);
-    carousel.addEventListener("focusin", stop);
-    carousel.addEventListener("focusout", play);
-
-    if (typeof reducedMq.addEventListener === "function") {
-      reducedMq.addEventListener("change", function () {
-        setSlide(0);
-        play();
-      });
+    if (window.matchMedia("(hover: hover)").matches) {
+      carousel.addEventListener("mouseenter", hold(true));
+      carousel.addEventListener("mouseleave", hold(false));
     }
+    carousel.addEventListener("focusin", function (event) {
+      if (event.target.matches(":focus-visible")) {
+        hold(true)();
+      }
+    });
+    carousel.addEventListener("focusout", hold(false));
+
+    new IntersectionObserver(function (entries) {
+      visible = entries[entries.length - 1].isIntersecting;
+      sync();
+    }).observe(carousel);
   }
 
   function longestCaseTitleWord(title) {
@@ -1733,13 +2071,15 @@
 
         detail.innerHTML = renderCaseDetail(meta, textOverrides);
         detail.hidden = false;
+        document.dispatchEvent(new CustomEvent("cases:rendered"));
         host.dataset.hydrated = "true";
 
         if (meta.layout === "split") {
-          document.body.classList.add("page--case-split");
-          bindCaseTitleFit(detail);
-          bindCaseSplitNav(detail);
+          document.body.classList.add("page--case-2027");
+          document.body.classList.remove("page--case-split");
+          bindImageScale(detail);
           bindScoreCarousel(detail);
+          bindCaseColumnScroll(detail);
         } else {
           bindGalleries(detail);
           bindImageScale(detail);

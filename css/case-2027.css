@@ -1,0 +1,916 @@
+/* Case page 2027 — Figma 15010:16418 three-column layout */
+
+.page--case-2027 {
+  --case-intro-width: 24.875rem;
+  --case-rail-width: 19.4375rem;
+  background: var(--fill-bg-lvl-0);
+  color: var(--text-neutral-primary);
+  min-height: 100vh;
+}
+
+.page--case-2027 .page__background {
+  display: none;
+}
+
+html:has(.page--case-2027),
+html:has(.page--case-2027) body {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  background-color: var(--fill-bg-lvl-0);
+}
+
+html:has(.page--case-2027)::-webkit-scrollbar,
+html:has(.page--case-2027) body::-webkit-scrollbar {
+  display: none;
+}
+
+html:not([data-theme="dark"]):has(.page--case-2027),
+html:not([data-theme="dark"]):has(.page--case-2027) body,
+html:not([data-theme="dark"]) .page--case-2027,
+html:not([data-theme="dark"]) .page--case-2027 .safari-chrome-bg {
+  background-color: #eae7e4;
+}
+
+.page--case-2027 .site-header__brand {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.page--case-2027 .site-header__brand a {
+  display: block;
+  width: 100%;
+  height: 100%;
+  color: inherit;
+}
+
+
+.page--case-2027 .page-main {
+  display: block;
+  width: 100%;
+  padding: 0;
+  min-width: 0;
+}
+
+.case-detail {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.case-2027__cover {
+  position: relative;
+  grid-area: cover;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  line-height: 0;
+  border-bottom: 0.0625rem solid var(--home-feed-divider);
+}
+
+.case-2027__cover-media,
+.case-2027__cover picture {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.case-2027__cover .case-detail__scale-btn {
+  right: 0.375rem;
+  bottom: 0.375rem;
+}
+
+/*
+ * Mobile-first stack. Sticky/fixed-height columns are desktop-only
+ * (≥1400) so they cannot leak over text on tablet/mobile.
+ */
+.case-2027 {
+  --case-header-offset: var(--home-header-height);
+  --case-col-height: calc(100vh - var(--case-header-offset));
+  --case-intro-gap: 6.25rem; /* 100px min between top + meta */
+  /* Plain block flow: each block is as tall as its text, so the gallery can never sit on it */
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0 var(--home-page-inset) 4rem;
+  box-sizing: border-box;
+}
+
+.case-2027__intro,
+.case-2027__story,
+.case-2027__rail {
+  position: static;
+  top: auto;
+  height: auto;
+  max-height: none;
+  min-width: 0;
+  min-height: 0;
+  align-self: stretch;
+  box-sizing: border-box;
+  overflow: visible;
+  overscroll-behavior: auto;
+}
+
+.case-2027__intro {
+  grid-area: intro;
+  position: relative; /* anchors the Behance badge; desktop overrides with sticky */
+  overflow: clip; /* hides the badge above the top edge without making a scroller */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 2rem;
+  padding: 2rem 0;
+  border-right: 0;
+  border-bottom: 0.0625rem solid var(--home-feed-divider);
+}
+
+.case-2027__story {
+  grid-area: story;
+  border-right: 0;
+  border-bottom: 0.0625rem solid var(--home-feed-divider);
+}
+
+.case-2027__rail {
+  grid-area: rail;
+}
+
+.case-2027__intro-top {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.case-2027__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: fit-content;
+  color: var(--text-neutral-primary);
+  text-decoration: none;
+  font-family: var(--font-2);
+  font-weight: 400;
+  font-size: var(--font-size-text-secondary);
+  line-height: var(--line-height-text-secondary);
+  letter-spacing: var(--letter-spacing-text-secondary);
+}
+
+.case-2027__back:hover,
+.case-2027__back:focus-visible {
+  opacity: 0.7;
+}
+
+.case-2027__back:focus-visible {
+  outline: 0.0625rem solid var(--text-neutral-primary);
+  outline-offset: 0.125rem;
+}
+
+.case-2027__back-icon {
+  display: block;
+  width: 1.0625rem;
+  height: 0.75rem;
+  flex: 0 0 auto;
+  color: var(--text-neutral-primary);
+}
+
+.case-2027__brand {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  width: 100%;
+}
+
+.case-2027__title-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  width: 100%;
+}
+
+.case-2027__title {
+  margin: 0 0 calc(1em * 1.32 * 0.3 / 2);
+  font-family: var(--font-heading);
+  font-weight: 900;
+  font-size: 4rem;
+  line-height: calc(1.32 * 0.7);
+  letter-spacing: -0.04rem;
+  color: var(--text-neutral-primary);
+  overflow-wrap: break-word;
+}
+
+.case-2027.is-cover-docked .case-2027__title {
+  cursor: pointer;
+}
+
+.case-2027.is-cover-docked .case-2027__title:hover,
+.case-2027.is-cover-docked .case-2027__title:focus-visible {
+  opacity: 0.72;
+}
+
+.case-2027.is-cover-docked .case-2027__title:focus-visible {
+  outline: 0.0625rem solid var(--text-neutral-primary);
+  outline-offset: 0.125rem;
+}
+
+.case-2027__tags {
+  margin: 0;
+  max-width: 7.5rem;
+  font-family: var(--font-hand);
+  font-weight: 400;
+  font-size: var(--font-size-text-caption);
+  line-height: var(--line-height-text-caption);
+  letter-spacing: var(--letter-spacing-text-caption);
+  color: var(--text-neutral-secondary);
+  white-space: pre-wrap;
+}
+
+.case-2027__description {
+  margin: 0;
+  font-family: var(--font-2);
+  font-weight: 500;
+  font-size: var(--font-size-text-primary);
+  line-height: var(--line-height-text-primary);
+  letter-spacing: var(--letter-spacing-text-primary);
+  color: var(--text-neutral-primary);
+  text-wrap: balance;
+}
+
+.case-2027__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin: 0;
+  width: 100%;
+}
+
+.case-2027__meta-row {
+  display: flex;
+  gap: 3.5rem;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.case-2027__meta-label {
+  flex: 0 0 7.5rem;
+  width: 7.5rem;
+  margin: 0;
+  font-family: var(--font-2);
+  font-weight: 500;
+  font-size: var(--font-size-text-caption);
+  line-height: var(--line-height-text-caption);
+  letter-spacing: var(--letter-spacing-text-caption);
+  color: var(--text-neutral-secondary);
+}
+
+.case-2027__meta-value {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  font-family: var(--font-2);
+  font-weight: 500;
+  font-size: var(--font-size-text-caption);
+  line-height: var(--line-height-text-caption);
+  letter-spacing: var(--letter-spacing-text-caption);
+  color: var(--text-neutral-primary);
+}
+
+/* Story column */
+.case-2027__story {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding: 2rem 0;
+  box-sizing: border-box;
+}
+
+.case-2027__section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.case-2027__section-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 900;
+  font-size: var(--font-size-heading-tertiary);
+  line-height: var(--line-height-heading-tertiary);
+  letter-spacing: var(--letter-spacing-heading-tertiary-tight);
+  color: var(--text-neutral-primary);
+}
+
+.case-2027__rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.case-2027__row {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.case-2027__text {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  font-family: var(--font-2);
+  font-weight: 400;
+  font-size: var(--font-size-text-reading);
+  line-height: var(--line-height-text-reading);
+  color: var(--text-neutral-primary);
+  text-wrap: balance;
+}
+
+.case-2027__note {
+  flex: 0 0 auto;
+  margin: 0;
+  max-width: 7.5rem;
+  font-family: var(--font-hand);
+  font-weight: 400;
+  font-size: var(--font-size-text-caption);
+  line-height: var(--line-height-text-caption);
+  letter-spacing: var(--letter-spacing-text-caption);
+  color: var(--text-neutral-secondary);
+  white-space: nowrap;
+}
+
+/* Image rail */
+.case-2027__rail {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+/* The desktop rail has a fixed height: cells scroll, never shrink */
+.case-2027__rail > * {
+  flex-shrink: 0;
+}
+
+/* Same 1px rule between cells as the rest of the grid */
+.case-2027__rail > * + * {
+  border-top: 0.0625rem solid var(--home-feed-divider);
+}
+
+.case-2027__rail-pair > * + * {
+  border-left: 0.0625rem solid var(--home-feed-divider);
+}
+
+.case-2027__rail-item,
+.case-2027__rail-pair {
+  position: relative;
+  margin: 0;
+  width: 100%;
+  min-width: 0;
+}
+
+.case-2027__rail-pair {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+}
+
+.case-2027__rail-pair > .case-2027__rail-item {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.case-2027__rail-media {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.case-2027__rail-item--phone .case-2027__rail-media {
+  border-radius: 0;
+  background: transparent;
+  filter: drop-shadow(0 0.5rem 1.25rem rgba(0, 0, 0, 0.12));
+}
+
+.case-2027__rail-item--phone {
+  overflow: visible;
+  background: transparent;
+}
+
+/* White in both themes: these pictures have a white ground of their own */
+.case-2027__rail-item--white,
+.case-score {
+  background: #fff;
+}
+
+.case-2027__rail-video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Metrics: one square cell, sized by the picture beside it */
+.case-score {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  aspect-ratio: 1;
+  overflow: hidden;
+  container-type: inline-size;
+  color: #191918;
+}
+
+.case-score__viewport {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.case-score__track {
+  display: flex;
+  height: 100%;
+  transition: transform 0.56s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.case-score__slide {
+  display: flex;
+  flex: 0 0 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  min-width: 0;
+  padding: 0 0.5rem;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.case-score__slide--award {
+  justify-content: space-between;
+  padding-bottom: clamp(1.5rem, 15cqi, 3.375rem);
+}
+
+.case-score__value {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 900;
+  font-size: clamp(1.75rem, 22cqi, 4rem);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.case-score__label {
+  margin: 0;
+  font-family: var(--font-2);
+  font-weight: 500;
+  font-size: var(--font-size-text-caption);
+  line-height: var(--line-height-text-caption);
+  letter-spacing: var(--letter-spacing-text-caption);
+}
+
+.case-score__award {
+  display: block;
+  height: 55cqi;
+}
+
+.case-score__award img {
+  display: block;
+  width: auto;
+  height: 100%;
+}
+
+.case-score__meter {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(0.625rem, 6cqi, 1.4375rem);
+  display: flex;
+  gap: 0.5rem;
+  width: 4.5rem;
+  height: 0.25rem;
+  transform: translateX(-50%);
+}
+
+.case-score__meter-mark {
+  flex: 0 0 0.25rem;
+  background: currentColor;
+  opacity: 0.4;
+}
+
+.case-score__meter-mark.is-active {
+  flex-grow: 1;
+  opacity: 1;
+}
+
+.case-score__hit {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.case-score__hit--prev {
+  left: 0;
+}
+
+.case-score__hit--next {
+  right: 0;
+}
+
+.case-score__hit:focus-visible {
+  outline: 0.0625rem solid currentColor;
+  outline-offset: -0.25rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-score__track {
+    transition: none;
+  }
+}
+
+/* Scale / zoom affordance (lightbox via cursor.js) */
+.case-2027 .case-detail__scale-btn {
+  position: absolute;
+  right: 0.375rem;
+  bottom: 0.375rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: var(--spacing-0, 0.125rem);
+  border: none;
+  border-radius: var(--radius-menu-item, 0.5rem);
+  background-color: var(--action-secondary-base);
+  box-shadow: inset 0 0 0 0.0625rem var(--stroke-light-default);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    background-color var(--btn-transition-duration) var(--btn-transition-easing),
+    opacity var(--btn-transition-duration) var(--btn-transition-easing);
+}
+
+.case-2027 .case-detail__scale-btn-icon {
+  display: block;
+  width: var(--icon-size, 1rem);
+  height: var(--icon-size, 1rem);
+  background-color: var(--text-neutral-primary);
+  -webkit-mask-image: url("../assets/images/scale.svg");
+  mask-image: url("../assets/images/scale.svg");
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .case-2027 .case-split__zoom:hover .case-detail__scale-btn {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+.case-2027 .case-split__zoom.is-scale-visible .case-detail__scale-btn {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Pictures zoom inside their cell, same as the home snaps */
+.case-2027 .case-2027__cover,
+.case-2027 .case-2027__rail-item {
+  overflow: hidden;
+}
+
+.case-2027 :is(.case-2027__cover-media, .case-2027__rail-media, .case-2027__rail-video) {
+  --fx: 0%;
+  --fy: 0%;
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), translate 0.12s ease-out;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .case-2027 .case-split__zoom.is-scale-visible :is(.case-2027__cover-media, .case-2027__rail-media, .case-2027__rail-video) {
+    transform: scale(1.1);
+    translate: var(--fx) var(--fy);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .case-2027 .case-split__zoom:hover :is(.case-2027__cover-media, .case-2027__rail-media, .case-2027__rail-video) {
+    transform: scale(1.1);
+    translate: var(--fx) var(--fy);
+  }
+}
+
+/* No hover zoom while scrolling (see is-scrolling in cases-content.js).
+   Cells only: the rail is the scroller and must keep receiving the wheel. */
+.case-2027.is-scrolling :is(.case-2027__cover, .case-2027__rail > *) {
+  pointer-events: none;
+}
+
+/* macOS hands plain videos to a hardware overlay that flashes black while a clipped
+   column scrolls (screen recording turns the overlay off, so it never shows there).
+   A hair under full opacity keeps them in the normal compositor path. */
+.case-2027__rail-video,
+video.case-2027__cover-media {
+  opacity: 0.999;
+}
+
+/* Pictures and videos open the preview on click (cursor.js) */
+.case-2027 .case-split__zoom {
+  cursor: zoom-in;
+}
+
+/* Lightbox gallery buttons used by cursor.js */
+.page--case-2027 .case-detail__gallery-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0.375rem;
+  border: none;
+  border-radius: var(--radius-pill, 2rem);
+  background-color: var(--action-primary-base);
+  color: var(--text-neutral-inverse);
+  cursor: pointer;
+}
+
+.page--case-2027 .case-detail__gallery-btn-icon {
+  display: block;
+  width: 1.5rem;
+  height: 1.5rem;
+  background-color: var(--text-neutral-inverse);
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+}
+
+.page--case-2027 .case-detail__gallery-btn-icon--prev {
+  mask-image: url("../assets/images/arrow-left.svg");
+  -webkit-mask-image: url("../assets/images/arrow-left.svg");
+}
+
+.page--case-2027 .case-detail__gallery-btn-icon--next {
+  mask-image: url("../assets/images/arrow-right.svg");
+  -webkit-mask-image: url("../assets/images/arrow-right.svg");
+}
+
+.page--case-2027 .image-lightbox__nav:not([hidden]) {
+  display: flex;
+  gap: 1rem;
+}
+
+.page--case-2027 .image-lightbox__nav:has(> .case-detail__gallery-btn:disabled) {
+  gap: 0;
+}
+
+.page--case-2027 .image-lightbox__nav > .case-detail__gallery-btn:disabled {
+  width: 0;
+  max-width: 0;
+  min-width: 0;
+  opacity: 0;
+  padding-left: 0;
+  padding-right: 0;
+  pointer-events: none;
+}
+
+/* —— Tablet (769–1399): side-scroll gallery, still no sticky columns —— */
+@media (min-width: 48.0625rem) and (max-width: 87.4375rem) {
+  .case-2027__note {
+    white-space: normal;
+    max-width: 8.5rem;
+  }
+
+  /* Name + role and description stay side by side as two columns; gallery spans below */
+  .case-2027 {
+    display: grid;
+    align-items: start;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "cover cover"
+      "intro story"
+      "rail rail";
+  }
+
+  .case-2027__intro {
+    padding-right: 1.5rem;
+    border-right: 0.0625rem solid var(--home-feed-divider);
+  }
+
+  .case-2027__story {
+    padding-left: 1.5rem;
+  }
+
+  /* Cover behaves as on desktop: it closes into the header, and the name + role and
+     description columns stick until the page reaches the gallery */
+  .page--case-2027.is-hero-closed .case-2027 {
+    margin-top: calc(-1 * var(--hero-height, 0px));
+  }
+
+  .case-2027__intro,
+  .case-2027__story {
+    position: sticky;
+    top: var(--case-header-offset);
+    height: var(--case-col-height);
+    max-height: var(--case-col-height);
+    align-self: start;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .case-2027__intro::-webkit-scrollbar,
+  .case-2027__story::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* One row height, natural widths: every image fills its cell uncropped */
+  .case-2027__rail {
+    --case-rail-height: min(50vh, 28rem);
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    overscroll-behavior-y: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    border-bottom: 0.0625rem solid var(--home-feed-divider);
+  }
+
+  .case-2027__rail::-webkit-scrollbar {
+    display: none;
+  }
+
+  .case-2027__rail > * + * {
+    border-top: 0;
+    border-left: 0.0625rem solid var(--home-feed-divider);
+  }
+
+  .case-2027__rail-item,
+  .case-2027__rail-pair,
+  .case-2027__rail-pair > .case-2027__rail-item {
+    flex: 0 0 auto;
+    width: auto;
+  }
+
+  .case-score {
+    flex: 0 0 var(--case-rail-height);
+  }
+
+  .case-2027__rail-media,
+  .case-2027__rail-video {
+    width: auto;
+    max-width: none;
+    height: var(--case-rail-height);
+  }
+}
+
+/* —— Desktop (≥1400): cover + sticky independent columns —— */
+@media (min-width: 87.5rem) {
+  html:has(.page--case-2027) {
+    overscroll-behavior-y: none;
+  }
+
+  /* Cover put away: the columns sit under the header (see SnapHeader) */
+  .page--case-2027.is-hero-closed .case-2027 {
+    margin-top: calc(-1 * var(--hero-height, 0px));
+  }
+
+  .case-2027 {
+    display: grid;
+    align-items: start;
+    grid-template-columns:
+      var(--case-intro-width)
+      minmax(0, 1fr)
+      var(--case-rail-width);
+    grid-template-areas:
+      "cover cover cover"
+      "intro story rail";
+    padding-bottom: 0;
+  }
+
+  .case-2027__intro,
+  .case-2027__story,
+  .case-2027__rail {
+    position: sticky;
+    top: var(--case-header-offset);
+    height: var(--case-col-height);
+    max-height: var(--case-col-height);
+    align-self: start;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: auto; /* at either end the page scrolls on */
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .case-2027__intro::-webkit-scrollbar,
+  .case-2027__story::-webkit-scrollbar,
+  .case-2027__rail::-webkit-scrollbar {
+    display: none;
+  }
+
+  .case-2027__intro {
+    justify-content: space-between;
+    gap: var(--case-intro-gap);
+    padding: 3.125rem var(--home-page-inset) var(--home-page-inset) 0; /* meta table sits at the column end */
+    overflow: hidden;
+    border-right: 0.0625rem solid var(--home-feed-divider);
+    border-bottom: 0;
+  }
+
+  .case-2027__story {
+    padding: 2.5rem 1rem;
+    border-right: 0.0625rem solid var(--home-feed-divider);
+    border-bottom: 0;
+  }
+
+  .case-2027__rail {
+    border-bottom: 0;
+  }
+
+  /* Gallery keeps its own scroll while the cover is open (see galleryCanScroll) */
+  html.is-hero-locked .case-2027__rail {
+    overflow-y: auto;
+    touch-action: pan-y pinch-zoom;
+  }
+}
+
+/* ≥1600: freeze story width; extra horizontal space grows the gallery only */
+@media (min-width: 100rem) {
+  .case-2027 {
+    --case-story-max: calc(
+      100rem
+      - (var(--home-page-inset) * 2)
+      - var(--case-intro-width)
+      - var(--case-rail-width)
+    );
+    grid-template-columns:
+      var(--case-intro-width)
+      var(--case-story-max)
+      minmax(var(--case-rail-width), 1fr);
+  }
+}
+
+/* Phones only: stack the My role rows. Tablets keep label left, value right. */
+@media (max-width: 37.4375rem) {
+  .case-2027__meta-row {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .case-2027__meta-label {
+    flex-basis: auto;
+    width: auto;
+  }
+}
+
+/* —— Mobile: tighter type + stacked gallery —— */
+@media (max-width: 48rem) {
+  .case-2027__intro {
+    padding: 1.5rem 0;
+  }
+
+  .case-2027__title {
+    font-size: 3rem;
+    letter-spacing: -0.03rem;
+  }
+
+  .case-2027__tags {
+    max-width: none;
+    white-space: normal;
+  }
+
+  .case-2027__story {
+    padding: 1.5rem 0;
+  }
+
+  .case-2027__row {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .case-2027__note {
+    max-width: none;
+    white-space: normal;
+    align-self: flex-end;
+    text-align: end;
+  }
+
+  .case-2027__rail {
+    border-bottom: 0.0625rem solid var(--home-feed-divider);
+  }
+}

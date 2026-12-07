@@ -11,31 +11,14 @@
   "hero": {
     "cover": "/cases/Case%203/Cover.png?v=20260926hq",
     "title": "Edstore",
-    "description": "Story-based mobile learning app optimized for fast, on-the-go content",
+    "description": "Desktop courses don’t fit a phone. Edstore is a story-based learning app for short lessons on the go, and I was its only designer from discovery to launch.",
     "labels": ["B2C", "Edtech", "App"]
   },
   "meta": {
-    "role": "Individual contributor",
+    "role": "Sole product designer, from discovery to launch",
     "scope": "Discovery → Core App Flows → Market Research → Brand Guidelines → Value-added Flows → Launch",
     "team": "Solo designer",
     "duration": "6 months"
-  },
-  "story": {
-    "title": "Story",
-    "parts": [
-      {
-        "label": "Mobile",
-        "text": "The first concept copied a heavy web platform. We moved to a story-based mobile format with full-screen media, short lesson pages, and quick access to active courses."
-      },
-      {
-        "label": "Editor",
-        "text": "After 20+ interviews and a survey of 500+ early users, we removed the in-app lesson editor. The audience was experienced experts with content teams, not first-time solo creators."
-      },
-      {
-        "label": "Publishing",
-        "text": "Lessons followed a social-friendly format, with guidelines so creators could publish both video and text without rebuilding every lesson for the app."
-      }
-    ]
   },
   "cta": {
     "label": "Behance",
@@ -44,94 +27,52 @@
   "sections": [
     {
       "id": "web-to-mobile",
-      "menuLabel": "From Web Platform to Mobile Learning",
-      "title": "From Web Platform to Mobile Learning",
+      "menuLabel": "Lessons built like stories, not desktop pages",
+      "title": "Lessons built like stories, not desktop pages",
       "beats": [
-        {
-          "label": "Problem",
-          "text": "The original concept replicated a feature-heavy web platform and was not suited to fast, on-the-go learning."
-        },
-        {
-          "label": "Research",
-          "text": "We reviewed the previous experiment, analyzed the market, and explored how users consumed educational content on mobile devices."
-        },
-        {
-          "label": "Iterations",
-          "text": "We shifted to a story-based format with full-screen media, concise lesson pages, and quick access to active courses."
-        },
-        {
-          "label": "Outcome",
-          "text": "A focused mobile learning product designed around short, engaging content rather than desktop workflows."
-        }
+        { "text": "The original concept came from a fully featured web platform and didn’t suit learning on the go. When I joined, we shifted the focus to mobile and short, story-based lessons. Instagram blogs and mobile video editors became the main inspiration for the layouts." },
+        { "text": "Full-page media covers draw people into a course, and descriptions, ratings and stats help them judge a lesson at first glance. Started lessons have their own tab, so they’re quick to find again." }
       ],
       "media": {
         "type": "phone",
         "images": [
-          "/cases/Case%203/layout/mobile-lesson.png?v=20260925k",
-          "/cases/Case%203/layout/mobile-lessons.png?v=20260925k",
-          "/cases/Case%203/layout/mobile-story.png?v=20260925k"
+          "/assets/images/tiles/edstore/mobile-lesson.png?v=shadow",
+          "/assets/images/tiles/edstore/mobile-lessons.png?v=shadow",
+          "/assets/images/tiles/edstore/mobile-story.png?v=shadow"
         ]
       }
     },
     {
       "id": "removing-editor",
-      "menuLabel": "Removing the Mobile Editor",
-      "title": "Removing the Mobile Editor",
+      "menuLabel": "We removed the feature creators didn’t need",
+      "title": "We removed the feature creators didn’t need",
       "beats": [
-        {
-          "label": "Problem",
-          "text": "The team assumed that creators needed a complete lesson editor inside the app, making the product increasingly complex."
-        },
-        {
-          "label": "Research",
-          "text": "We tested multiple editor concepts, conducted 20+ interviews, and surveyed more than 500 early users."
-        },
-        {
-          "label": "Iterations",
-          "text": "The research showed that the primary audience was experienced experts working with content teams, not first-time solo creators. We removed the editor and simplified lesson setup."
-        },
-        {
-          "label": "Outcome",
-          "text": "A leaner product aligned with real creator workflows, without investing further in a feature the core audience did not need."
-        }
+        { "text": "The team assumed creators needed a full lesson editor in the app, and it kept making the product more complex. We explored several content types and tested the mobile editor extensively. Then 20+ interviews and a survey of 500+ early users showed that our first audience wasn’t beginners. They were experienced experts working with content teams." },
+        { "text": "So we made the difficult decision to remove the editor entirely. Lesson setup became simpler, and we stopped investing in a feature the core audience didn’t need." }
       ],
       "media": {
         "type": "phone",
         "images": [
-          "/cases/Case%203/layout/editor-settings.png?v=20260925j",
-          "/cases/Case%203/layout/editor-cards.png?v=20260925j",
-          "/cases/Case%203/layout/editor-access.png?v=20260925j"
+          "/assets/images/tiles/edstore/editor-settings.png?v=shadow",
+          "/assets/images/tiles/edstore/editor-cards.png?v=shadow",
+          "/assets/images/tiles/edstore/editor-access.png?v=shadow"
         ]
       }
     },
     {
       "id": "social-content",
-      "menuLabel": "Social-First Content System",
-      "title": "Social-First Content System",
+      "menuLabel": "Existing content, ready to publish",
+      "title": "Existing content, ready to publish",
       "beats": [
-        {
-          "label": "Problem",
-          "text": "Creators needed to reuse existing content without rebuilding every lesson specifically for the platform."
-        },
-        {
-          "label": "Research",
-          "text": "We analyzed different content formats and established creator workflows."
-        },
-        {
-          "label": "Iterations",
-          "text": "We added reusable content packs, consistent media formats, automated content tagging, and guidelines for both video and text-based lessons."
-        },
-        {
-          "label": "Outcome",
-          "text": "A flexible publishing system that made existing content easier to adapt, distribute, and recommend inside the app."
-        }
+        { "text": "Creators needed to reuse their content without rebuilding every lesson for the app. I designed it around a social-friendly format, added a downloadable content pack and created guidelines for both video and text lessons. A black frame keeps images in the right ratio and helps authors review content before publishing." },
+        { "text": "To keep extra fields to a minimum, text recognition turns descriptions into hidden tags for feed recommendations. A course’s popularity largely depends on its author’s personal brand, so the author block stands out, search is built around lesson covers, and social links help authors bring their audience with them." }
       ],
       "media": {
         "type": "phone",
         "images": [
-          "/cases/Case%203/layout/social-search.png?v=20260925i",
-          "/cases/Case%203/layout/social-profile.png?v=20260925i",
-          "/cases/Case%203/layout/social-player.png?v=20260925i"
+          "/assets/images/tiles/edstore/social-search.png?v=shadow",
+          "/assets/images/tiles/edstore/social-profile.png?v=shadow",
+          "/assets/images/tiles/edstore/social-player.png?v=shadow"
         ]
       }
     }

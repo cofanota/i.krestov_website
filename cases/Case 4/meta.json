@@ -1,24 +1,24 @@
 {
   "slug": "post-ecosystem",
   "nodeId": "case-post-ecosystem",
-  "title": "Logistic ecosystem",
+  "title": "Logistics ecosystem",
   "layout": "split",
   "list": {
-    "title": "Logistic ecosystem",
-    "description": "for web and mobile",
+    "title": "Logistics ecosystem",
+    "description": "Redesign of B2C and B2B services for web and mobile",
     "tags": ["B2C", "B2B", "Logistics", "App", "Web"]
   },
   "hero": {
     "leadCover": "/cases/Case%204/cover.png?v=20260926hq",
-    "title": "Logistic ecosystem",
-    "description": "Redesign of core customer-facing products for a large logistics platform",
+    "title": "Logistics ecosystem",
+    "description": "Sending a parcel worked differently on every platform. I led the redesign of a large logistics ecosystem for B2C and B2B users. The first changes went live in two months, and MAU doubled over two years.",
     "labels": ["B2C", "B2B", "Logistics", "App", "Web"]
   },
   "meta": {
-    "role": "Led the redesign of the service catalog and account ecosystem for a large logistics platform, covering both B2C and B2B users.",
+    "role": "Design lead for the service catalog and account ecosystem, B2C and B2B",
     "scope": "Discovery → User Flow Mapping → Concept Design → UX interviews → Target Flow Redesign → Metrics",
     "team": "4 designers",
-    "duration": "2 months (Concept phase)"
+    "duration": "2 months to first release, then a 2-year rollout"
   },
   "cta": {
     "label": "",
@@ -26,132 +26,76 @@
   },
   "awards": [],
   "score": {
-    "value": "↑2",
-    "label": "MAU, B2C+B2B"
+    "value": "×2",
+    "label": "MAU over 2 years, B2C+B2B"
   },
   "spotlight": {
-    "map": "/cases/Case%204/layout/ecosystem-map.png?v=20261001hq",
+    "map": "/cases/Case%204/layout/ecosystem-map-2800w.webp",
     "device": "/cases/Case%204/layout/ecosystem-device.png?v=20261001logi"
   },
   "sections": [
     {
       "id": "service-discovery",
-      "menuLabel": "Service Discovery",
-      "title": "Service Discovery",
+      "menuLabel": "The right service, easier to find",
+      "title": "The right service, easier to find",
       "beats": [
-        {
-          "label": "Problem",
-          "text": "Users struggled to find the right service in a large and fragmented catalog."
-        },
-        {
-          "label": "Research",
-          "text": "We reviewed existing sections, mapped user journeys, and interviewed users."
-        },
-        {
-          "label": "Iterations",
-          "text": "We simplified navigation, grouped related services, and made key options easier to find."
-        },
-        {
-          "label": "Outcome",
-          "text": "A clearer catalog that helped users reach the right service faster."
-        }
+        { "text": "The company had expanded its services significantly, but people struggled to find them in a fragmented catalog. We reviewed all existing sections, mapped user journeys and interviewed users, then built a new information architecture with related services grouped together." },
+        { "text": "Second-level services now appear directly on the page, so people quickly see what the company offers. Basic shipping options and the bonus program are visible within the first scroll. On mobile web, we made the menu three times smaller, so it feels more like an app." }
       ],
       "media": {
         "type": "web",
         "images": [
-          { "src": "/cases/Case%204/layout/b2c-services.png?v=20260930log", "width": 2592, "height": 1718 },
-          { "src": "/cases/Case%204/layout/b2b-services.png?v=20260930log", "width": 2592, "height": 1718 }
+          { "src": "/assets/images/tiles/logistic/b2c-services.png?v=shadow", "width": 2592, "height": 1718 },
+          { "src": "/assets/images/tiles/logistic/b2b-services.png?v=shadow", "width": 2592, "height": 1718 }
         ]
       }
     },
     {
       "id": "unified-shipment",
-      "menuLabel": "Unified Shipment Flow",
-      "title": "Unified Shipment Flow",
+      "menuLabel": "One shipment flow on every platform",
+      "title": "One shipment flow on every platform",
       "beats": [
-        {
-          "label": "Problem",
-          "text": "Creating a shipment worked differently across mobile, B2C web, and B2B web."
-        },
-        {
-          "label": "Research",
-          "text": "We compared the flows and identified the steps that could be shared."
-        },
-        {
-          "label": "Iterations",
-          "text": "We created one structure with saved addresses, preset package sizes, and clear delivery options."
-        },
-        {
-          "label": "Outcome",
-          "text": "A consistent and familiar shipment flow across all platforms."
-        }
+        { "text": "Creating a shipment worked differently on mobile, B2C web and B2B web. We compared the flows, found the steps they shared and built one structure for all three." },
+        { "text": "Forms are grouped into dedicated cards that are faster to move through. Preset box sizes make it quick to check a price, and the address book keeps recent contacts and addresses. The B2B form stays as close as possible to the B2C version, so the flow feels familiar in both." }
       ],
       "media": {
         "type": "web",
         "images": [
-          { "src": "/cases/Case%204/layout/b2c-shipment.png?v=20260930log", "width": 2592, "height": 1718 },
-          { "src": "/cases/Case%204/layout/b2b-shipment.png?v=20260930log", "width": 2592, "height": 1718 }
+          { "src": "/assets/images/tiles/logistic/b2c-shipment.png?v=shadow", "width": 2592, "height": 1718 },
+          { "src": "/assets/images/tiles/logistic/b2b-shipment.png?v=shadow", "width": 2592, "height": 1718 }
         ]
       }
     },
     {
       "id": "online-offline",
-      "menuLabel": "Online and Offline Journey",
-      "title": "Online and Offline Journey",
+      "menuLabel": "Online and post office in one journey",
+      "title": "Online and post office in one journey",
       "beats": [
-        {
-          "label": "Problem",
-          "text": "Digital services and post-office visits felt like separate experiences."
-        },
-        {
-          "label": "Research",
-          "text": "We mapped the full journey—from preparing a shipment to tracking its delivery."
-        },
-        {
-          "label": "Iterations",
-          "text": "We added QR access, shared notifications, tracking, and an address book."
-        },
-        {
-          "label": "Outcome",
-          "text": "Users could move between online services and post offices more easily."
-        }
+        { "text": "Digital services and post-office visits felt like separate experiences. We mapped the full journey, from preparing a shipment to tracking its delivery, and looked for the points where online and offline should meet." },
+        { "text": "Fast QR code access now connects the two, and delivery options are easy to reach at the post office. Notifications, tracking and the address book are shared, so people can move between online services and a visit more easily." }
       ],
       "media": {
         "type": "phone",
         "images": [
-          { "src": "/cases/Case%204/layout/app-home.png?v=20260930log", "width": 595, "height": 1250 },
-          { "src": "/cases/Case%204/layout/app-shipment.png?v=20260930log", "width": 595, "height": 1250 },
-          { "src": "/cases/Case%204/layout/app-notifications.png?v=20260930log", "width": 595, "height": 1250 }
+          { "src": "/assets/images/tiles/logistic/app-home.png?v=shadow", "width": 595, "height": 1250 },
+          { "src": "/assets/images/tiles/logistic/app-shipment.png?v=shadow", "width": 595, "height": 1250 },
+          { "src": "/assets/images/tiles/logistic/app-notifications.png?v=shadow", "width": 595, "height": 1250 }
         ]
       }
     },
     {
       "id": "scalable-structure",
-      "menuLabel": "Scalable Product Structure",
-      "title": "Scalable Product Structure",
+      "menuLabel": "One foundation for B2C and B2B",
+      "title": "One foundation for B2C and B2B",
       "beats": [
-        {
-          "label": "Problem",
-          "text": "Separate product structures made updates slow and expensive."
-        },
-        {
-          "label": "Research",
-          "text": "We identified shared patterns and the different needs of B2C and B2B users."
-        },
-        {
-          "label": "Iterations",
-          "text": "We created a shared structure and reusable design patterns."
-        },
-        {
-          "label": "Outcome",
-          "text": "One foundation that could support future updates across the whole ecosystem."
-        }
+        { "text": "Separate product structures made updates slow and expensive for product and design teams. We brought the business requirements into one structure with reusable design patterns. B2B services follow the same concept as B2C while covering different needs." },
+        { "text": "I proposed a usability-driven roadmap and supervised the design team during concept development. With one shared flow, updates could roll out across the whole account experience instead of one section at a time. The first changes went live after two months, and the company followed this direction for two years." }
       ],
       "media": {
         "type": "web",
         "images": [
-          { "src": "/cases/Case%204/layout/b2c-home.png?v=20260930log", "width": 2592, "height": 1718 },
-          { "src": "/cases/Case%204/layout/b2b-home.png?v=20260930log", "width": 2592, "height": 1718 }
+          { "src": "/assets/images/tiles/logistic/b2c-home.png?v=shadow", "width": 2592, "height": 1718 },
+          { "src": "/assets/images/tiles/logistic/b2b-home.png?v=shadow", "width": 2592, "height": 1718 }
         ]
       }
     }

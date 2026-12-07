@@ -1,53 +1,53 @@
-// Format: header fields below → sections [id] → # title → beats
+// Format: header fields below → sections [id] → # title → one text, from problem to solution
 // Site reads meta.json; keep this file in sync when editing copy.
 // Do not add manual line breaks — browser wraps via text-wrap: pretty
 
-//description: EU marketplace and payment system powered by open banking technology
-//tags: B2C,B2B,Fintech,App,E-com,SaaS
+//description: Paying by bank should be as easy as paying by card. Picksell is an EU payment system and marketplace built on open banking, and I led its design from discovery to launch.
+//tags: Fintech,Open Banking,KYC,B2B,B2C,SaaS
 
-//My role: Led the design team, art direction, product strategy, core concepts and identity
+//My role: Design lead: product strategy, core concepts, art direction and identity
 //scope: Discovery → Brand Guidelines → App MVP → Merchant platform MVP →  Launch  + Support
 //team: Up to 6 designers: product and graphic
 //duration: 9 months
 
-[story]
-# Story
-
-//identity: Unclear flows needed a friendlier voice, so I created a pixel mascot that helps people from login through placing an order, then led the illustrations and animations that carried that voice through the product.
-//customer-app: The React Native MVP made payments from external shops simple, with KYC that felt as easy as a normal checkout. The architecture was designed so the product could grow into a full marketplace.
-//web: The merchant platform could work as a payment method or as the shop itself. We started with existing shops — products, billing, and a to-do onboarding — so they could go live while heavier catalog flows were still in progress.
-
-[overview]
-# Overview
-
 [open-banking]
-# Open Banking & KYC
+# One KYC flow for very different banks
 
-//problem: Open Banking and KYC flows varied significantly across banks. API responses were unpredictable, and some banks redirected users to external apps or websites.
-//research: I analyzed regulatory requirements, bank documentation, API responses, and possible fallback scenarios.
-//iterations: We designed a flexible interface framework that could adapt to anything from a single input to 20+ fields and handle external redirects consistently.
-//outcome: A scalable KYC and payment flow that made Open Banking feel as simple and familiar as adding a card.
+Both sides of every payment had to be verified, and banks had no standard way to ask for data. Some needed one field, others 20+, and some sent people to another app. I spent about two weeks in regulations, bank documentation and API responses to learn the limits of EU payment methods.
+
+We then built a small form builder that shows each bank’s questions inside one connection flow and handles redirects the same way every time. Many banks have similar names, so the search gives enough detail to pick the right one. Proven KYC practices, clear messages and shorter steps kept verification fast and predictable.
 
 [marketplace]
-# Marketplace Architecture
+# Payments first, marketplace ready
 
-//problem: The MVP focused on payments, but the product needed to evolve into a full-cycle marketplace without a major redesign.
-//research: We mapped the future customer journey, marketplace features, and dependencies between payments, products, orders, and merchant tools.
-//iterations: We designed the navigation and product architecture to support both the initial payment-focused MVP and future online shopping scenarios.
-//outcome: A scalable foundation that allowed Picksell to launch quickly and expand into a marketplace as the product gained traction.
+The React Native MVP had one main job: easy payments from external shops through Picksell Pay buttons. The next step was a full marketplace, so we mapped the future customer journey early and planned navigation and architecture for both.
+
+Merchants already had their own pages in the app, with products people could search and order. The home screen showed orders and recommendations from followed shops only, and scroll-based navigation kept the focus on the next action on each screen.
+
+[merchant-onboarding]
+# A to-do list that takes a shop live
+
+Merchants already ran their shops in different ways. Picksell could be just a payment method, receive products through an API, or become the product source for external websites. We studied the tools merchants were using and designed dedicated flows for each case. I proposed the core navigation, and two designers worked on the platform in parallel.
+
+Account linking, KYC and shop setup became one simple to-do list. Once the shop goes live, the same panel turns into a notification center. We started with existing shops, so they could join while heavier catalog flows were still in progress.
 
 [product]
-# Product and Variant Management
+# One product instead of a copy per size and color
 
-//problem: Traditional merchant tools often force sellers to create separate, disconnected product entries for every size, color, or variation.
-//research: We analyzed common catalog-management patterns and the difficulties merchants faced when updating large numbers of duplicated products.
-//iterations: I designed a component-based product editor where one master product contained all its variants, while still supporting CSV imports.
-//outcome: A single source of truth that made catalogs faster to create, easier to maintain, and less prone to inconsistencies.
+Merchant tools often make sellers create a separate product for every variant, and large catalogs become hard to update. I designed an editor where one master product holds all its variants, and CSV import still works. That made catalogs faster to create and easier to keep consistent.
+
+On the customer side, we tested the product card to make sure it works with large amounts of merchant content.
 
 [design-system]
-# Cross-Platform Design System
+# Six designers, three platforms, one system
 
-//problem: Six designers were working across three platforms and more than 1,000 screens, creating a high risk of inconsistency and duplicated work.
-//research: We audited shared patterns, platform-specific requirements, accessibility standards, and technical constraints.
-//iterations: We built shared components, page-level templates, dedicated libraries, and a unified illustration and motion system.
-//outcome: A single source of truth across all platforms, including 1,500+ design elements and 150+ illustrations and animations, fully aligned with WCAG standards.
+With 1,000+ screens, inconsistency and duplicated work were a real risk. We audited shared patterns, platform requirements and technical constraints, then built shared components, page templates and dedicated libraries.
+
+Illustration and motion became part of the same system, which grew to 1,500+ design elements and 150+ illustrations and animations. Once the core app experience was ready, I handed the secondary scenarios to another designer and reviewed the final result.
+
+[identity]
+# A mascot for a new way to pay
+
+Open banking was new to many shoppers, and some steps were tough, so the product needed a friendly way to talk to people. I created a pixel mascot, a dot with a chromatic aberration effect, that helps customers from the login screen to placing an order.
+
+It adapts to the context and mood of each flow, talks in speech bubbles and even sits inside the QR code button. After the identity, I led all illustration and animation for the product.

@@ -13,3 +13,14 @@ node_modules/
 # Environment / secrets
 .env
 .env.*
+
+# Working files, not published
+.tmp-figma/
+.tmp-*
+sources/
+logistic case/
+cases/Covers for site/
+
+# Source media and local tooling, not published
+Media/
+.claude/

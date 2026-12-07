@@ -5,14 +5,14 @@
   "layout": "split",
   "list": {
     "title": "Mindloom",
-    "description": "Online therapy platform where clients take courses and sessions, therapists create content and track progress, and an integrated AI supports both sides",
-    "tags": ["B2C", "Healthcare", "SaaS"]
+    "description": "Online therapy platform with AI support for participants and moderators",
+    "tags": ["B2C", "Healthcare", "AI", "SaaS"]
   },
   "hero": {
     "leadCover": "/assets/images/ML%20Case%20Cover.png",
     "title": "Mindloom",
-    "description": "Online therapy platform where clients take courses and sessions, therapists create content and track progress, and an integrated AI supports both sides",
-    "labels": ["B2C", "Healthcare", "SaaS"]
+    "description": "Therapy leaves people with a lot to make sense of. Mindloom is an online therapy platform where AI helps participants understand their progress and helps moderators handle 100+ active dialogs a day.",
+    "labels": ["B2C", "Healthcare", "AI", "SaaS"]
   },
   "meta": {
     "role": "Led a two-designer team across art direction, product strategy, and core concepts.",
@@ -20,29 +20,18 @@
     "team": "2 designers",
     "duration": "6 months"
   },
+  "score": {
+    "value": "−30%",
+    "label": "Support tickets, reported by the client"
+  },
   "story": {
-    "title": "Story",
-    "parts": [
-      {
-        "label": "Identity and core flows",
-        "text": "The client wanted to bring its therapy methodology into a dedicated digital platform. We designed connected experiences for participants, moderators, and admins, including dashboards, lessons, course browsing and purchase, and progress tracking."
-      },
-      {
-        "label": "Chat and support",
-        "text": "Moderators needed to oversee participants across multiple courses without losing context. We designed a high-volume chat workspace to support up to 100 participants, with access to each person's context within three clicks. AI helped moderators prioritize who needed attention and review participant results."
-      },
-      {
-        "label": "AI tools for users",
-        "text": "Participants could see their progress in a mind map and ask AI for help with a specific challenge at any point in their journey. The AI also used map and course results to surface relevant insights and suggest a next course."
-      }
-    ],
     "media": {
       "type": "web",
       "images": [
         {
-          "src": "/assets/images/ML_Core.png",
-          "width": 2324,
-          "height": 1368
+          "src": "/assets/images/tiles/mindloom/mindloom-account-flow.png?v=shadow",
+          "width": 1800,
+          "height": 1800
         }
       ]
     }
@@ -50,109 +39,76 @@
   "sections": [
     {
       "id": "courses-and-sessions",
-      "menuLabel": "Courses and sessions",
-      "title": "Courses and sessions",
+      "menuLabel": "Courses built around the client’s method",
+      "title": "Courses built around the client’s method",
       "beats": [
-        {
-          "label": "Problem",
-          "text": "The client's methodology didn't fit standard course platforms. It needed course and session flows that reflected its approach while giving the team a clear view of participant progress."
-        },
-        {
-          "label": "Research",
-          "text": "We reviewed published courses and identified points where people could lose clarity or momentum. These findings helped us shape task formats around the client's methodology."
-        },
-        {
-          "label": "Iterations",
-          "text": "The client needed to track participant activity, so we structured interactions to capture progress without interrupting the participant's flow."
-        },
-        {
-          "label": "Outcome",
-          "text": "The client team could manage its course content in a structured format and review the participant activity and insights it needed."
-        }
+        { "text": "The client’s therapy methodology didn’t fit standard course platforms, and the goal was to make the therapy process visible and support it with data. We designed connected flows for participants, moderators and admins that capture progress without interrupting the participant." },
+        { "text": "Tests support different completion formats to match the methodology, and their simple layouts adapt easily to mobile. All content types are created through consistent forms, and long course lists stay compact in collapsed sections. Participants instantly see their active courses, tests and drafts." }
       ],
       "media": {
         "type": "web",
         "images": [
           {
-            "src": "/assets/images/ML%20Core.png",
-            "width": 2324,
-            "height": 1368
+            "src": "/assets/images/tiles/mindloom/mindloom-tests.png?v=shadow",
+            "width": 1800,
+            "height": 1800
           },
           {
-            "src": "/assets/images/ML%20Core%202.png",
-            "width": 2324,
-            "height": 1368
+            "src": "/assets/images/tiles/mindloom/mindloom-courses.png?v=shadow",
+            "width": 1800,
+            "height": 1800
           }
         ]
       }
     },
     {
-      "id": "ai-chat",
-      "menuLabel": "AI chat",
-      "title": "AI chat",
+      "id": "moderator-chat",
+      "menuLabel": "100+ dialogs a day without losing context",
+      "title": "100+ dialogs a day without losing context",
       "beats": [
-        {
-          "label": "Problem",
-          "text": "People new to therapy may find it difficult to interpret course results and session notes on their own. Asking a specialist for help with every question can also be costly."
-        },
-        {
-          "label": "Research",
-          "text": "We found that participants had a lot of material to make sense of across their session notes and course results. Moderators needed to focus their time on cases requiring personal attention."
-        },
-        {
-          "label": "Iterations",
-          "text": "We explored ways for participants to start a conversation from a specific challenge or point in their progress, so they wouldn't have to repeat all of their context in the chat."
-        },
-        {
-          "label": "Outcome",
-          "text": "We connected chat to the participant's mind map, making it easy to start a conversation about a specific issue."
-        }
+        { "text": "Moderators had to handle 100+ active dialogs a day and follow participants across multiple courses. We designed a chat workspace with each person’s context within three clicks, and an AI chat that helps moderators see who needs attention first." },
+        { "text": "Each test produces many responses, so we used a Slack-like interface to make review faster from a single screen. Notes keep key details on the home page, and task lists open from both the test and the participant view, so everyone on the team can build their own workflow." }
+      ]
+    },
+    {
+      "id": "ai-chat",
+      "menuLabel": "Help with test results at any point",
+      "title": "Help with test results at any point",
+      "beats": [
+        { "text": "Test results and session notes are hard to interpret alone, and asking a specialist every time is costly. An AI chat lets participants ask free-form questions without booking a session and helps them make sense of their results." },
+        { "text": "The assistant runs in the cloud on a model the dev team trained for the client’s needs, and gives personalized insights for each case. It starts from the participant’s mind map, so people can ask about a specific issue without repeating the whole context. It can also suggest a next course." }
       ],
       "media": {
         "type": "web",
         "images": [
           {
-            "src": "/assets/images/ML_AI_Chat.png",
-            "width": 2324,
-            "height": 1368
+            "src": "/assets/images/tiles/mindloom/mindloom-ai-chat.png?v=shadow",
+            "width": 1800,
+            "height": 1800
           }
         ]
       }
     },
     {
       "id": "mind-map",
-      "menuLabel": "Mind map",
-      "title": "Mind map",
+      "menuLabel": "The whole therapy journey on one map",
+      "title": "The whole therapy journey on one map",
       "beats": [
-        {
-          "label": "Problem",
-          "text": "Participants moved through multiple forms, courses, and sessions without a clear overview of their progress or the challenges they were working through."
-        },
-        {
-          "label": "Research",
-          "text": "We reviewed mental health platforms and explored what made it difficult for people to stay oriented and achieve their goals."
-        },
-        {
-          "label": "Iterations",
-          "text": "I developed a mind map to bring course and session activity into one view. We refined its structure and the AI model to determine which information from completed activities would be useful to include."
-        },
-        {
-          "label": "Outcome",
-          "text": "The client reported 30% fewer support calls after the mind map was introduced. Users also said it helped them understand their needs better."
-        }
+        { "text": "Participants moved through forms, courses and sessions without a clear overview of their progress. I developed a mind map, generated by AI, that brings it all into one view. Imagine being at the center of a universe where each planet is an area of your mind you can explore and work with." },
+        { "text": "The deeper people engage with therapy, the more accurate the map becomes, and each area comes with personal recommendations. We refined its structure and the AI model to decide which information was useful to include. The client reported 30% fewer support tickets after it was introduced, and users said it helped them understand their needs better." }
       ],
       "media": {
         "type": "web",
         "images": [
           {
-            "src": "/assets/images/ML_Mind_Map_1.png",
-            "width": 2324,
-            "height": 1368
+            "src": "/assets/images/tiles/mindloom/mindloom-mind-map-1.png?v=shadow",
+            "width": 1800,
+            "height": 1800
           },
           {
-            "src": "/assets/images/ML_Mind_map.png",
-            "width": 2324,
-            "height": 1368
+            "src": "/assets/images/tiles/mindloom/mindloom-mind-map.png?v=shadow",
+            "width": 1800,
+            "height": 1800
           }
         ]
       }
