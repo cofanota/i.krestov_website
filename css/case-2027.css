@@ -92,7 +92,7 @@ html:not([data-theme="dark"]) .page--case-2027 .safari-chrome-bg {
   display: block;
   width: 100%;
   margin: 0;
-  padding: 0 var(--home-page-inset) 4rem;
+  padding: 0 0 4rem; /* grid runs edge to edge; text cells keep the inset */
   box-sizing: border-box;
 }
 
@@ -677,63 +677,6 @@ video.case-2027__cover-media {
   cursor: zoom-in;
 }
 
-/* Lightbox gallery buttons used by cursor.js */
-.page--case-2027 .case-detail__gallery-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  padding: 0.375rem;
-  border: none;
-  border-radius: var(--radius-pill, 2rem);
-  background-color: var(--action-primary-base);
-  color: var(--text-neutral-inverse);
-  cursor: pointer;
-}
-
-.page--case-2027 .case-detail__gallery-btn-icon {
-  display: block;
-  width: 1.5rem;
-  height: 1.5rem;
-  background-color: var(--text-neutral-inverse);
-  mask-size: contain;
-  mask-repeat: no-repeat;
-  mask-position: center;
-  -webkit-mask-size: contain;
-  -webkit-mask-repeat: no-repeat;
-  -webkit-mask-position: center;
-}
-
-.page--case-2027 .case-detail__gallery-btn-icon--prev {
-  mask-image: url("../assets/images/arrow-left.svg");
-  -webkit-mask-image: url("../assets/images/arrow-left.svg");
-}
-
-.page--case-2027 .case-detail__gallery-btn-icon--next {
-  mask-image: url("../assets/images/arrow-right.svg");
-  -webkit-mask-image: url("../assets/images/arrow-right.svg");
-}
-
-.page--case-2027 .image-lightbox__nav:not([hidden]) {
-  display: flex;
-  gap: 1rem;
-}
-
-.page--case-2027 .image-lightbox__nav:has(> .case-detail__gallery-btn:disabled) {
-  gap: 0;
-}
-
-.page--case-2027 .image-lightbox__nav > .case-detail__gallery-btn:disabled {
-  width: 0;
-  max-width: 0;
-  min-width: 0;
-  opacity: 0;
-  padding-left: 0;
-  padding-right: 0;
-  pointer-events: none;
-}
-
 /* —— Tablet (769–1399): side-scroll gallery, still no sticky columns —— */
 @media (min-width: 48.0625rem) and (max-width: 87.4375rem) {
   .case-2027__note {
@@ -878,7 +821,7 @@ video.case-2027__cover-media {
   .case-2027__intro {
     justify-content: space-between;
     gap: var(--case-intro-gap);
-    padding: 3.125rem var(--home-page-inset) var(--home-page-inset) 0; /* meta table sits at the column end */
+    padding: 3.125rem var(--home-page-inset) var(--home-page-inset); /* meta table sits at the column end */
     overflow: hidden;
     border-right: 0.0625rem solid var(--home-feed-divider);
     border-bottom: 0;
@@ -966,5 +909,23 @@ video.case-2027__cover-media {
 
   .case-2027__rail {
     border-bottom: 0.0625rem solid var(--home-feed-divider);
+  }
+}
+
+/* Edge-to-edge grid: the shell has no side padding, text columns carry the inset */
+@media (max-width: 48rem) {
+  .case-2027__intro,
+  .case-2027__story {
+    padding-inline: var(--home-page-inset);
+  }
+}
+
+@media (min-width: 48.0625rem) and (max-width: 87.4375rem) {
+  .case-2027__intro {
+    padding-left: var(--home-page-inset);
+  }
+
+  .case-2027__story {
+    padding-right: var(--home-page-inset);
   }
 }

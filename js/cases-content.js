@@ -877,12 +877,10 @@
           kind: "white",
         };
       });
-    if (identityItems.length) {
-      groups.push({
-        mode: identityItems.length === 2 ? "pair" : "solo",
-        items: identityItems,
-      });
-    }
+    // QR mascot and nav video stack one per row
+    identityItems.forEach(function (item) {
+      groups.push({ mode: "solo", items: [item] });
+    });
 
     if (meta.story) {
       pushMediaGroup(groups, meta.story.media);

@@ -623,15 +623,25 @@
   }
 
   /* Without hover, a tap opens a card's hovered state; a tap elsewhere closes it. */
+  /* Snaps: a click opens the preview (arrows go through all snaps). On touch the
+     first tap shows the text panel, the next tap on the picture opens the preview. */
   function initSnapTap() {
     var noHover = window.matchMedia("(hover: none)");
     document.addEventListener("click", function (event) {
-      if (!noHover.matches || event.target.closest(".snap-card__visit")) return;
+      if (event.target.closest(".snap-card__visit, a, button")) return;
       var card = event.target.closest(".snap-card");
-      qsa(".snap-card.is-active").forEach(function (el) {
-        if (el !== card) el.classList.remove("is-active");
-      });
-      if (card) card.classList.toggle("is-active");
+      if (noHover.matches) {
+        qsa(".snap-card.is-active").forEach(function (el) {
+          if (el !== card) el.classList.remove("is-active");
+        });
+        if (card && !card.classList.contains("is-active")) {
+          card.classList.add("is-active");
+          return;
+        }
+      }
+      if (!card || !window.ImageLightbox || !window.ImageLightbox.openGallery) return;
+      var cards = qsa(".snap-card", card.parentElement);
+      window.ImageLightbox.openGallery(cards, cards.indexOf(card));
     });
   }
 

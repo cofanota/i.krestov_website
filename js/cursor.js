@@ -499,6 +499,13 @@
 
   window.ImageLightbox = {
     open: openLightbox,
+    /* els: elements holding one picture or video each; index: the one to show first */
+    openGallery: function (els, index) {
+      if (!lightboxEl) {
+        createLightbox();
+      }
+      openGalleryLightbox(els, index);
+    },
     close: closeLightbox,
   };
 

@@ -13,6 +13,19 @@
     "layout": "tall"
   },
   {
+    "id": "transactions",
+    "title": "Transaction page",
+    "tags": ["Fintech", "App"],
+    "media": {
+      "type": "video",
+      "poster": "cases/Snaps/transactions.jpg",
+      "src": "cases/Snaps/transactions.mp4",
+      "width": 1280,
+      "height": 720
+    },
+    "layout": "wide"
+  },
+  {
     "id": "beyond",
     "title": "Beyond – wellness and music festival in Cappadocia",
     "tags": ["B2C", "Festival"],

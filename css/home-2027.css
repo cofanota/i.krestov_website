@@ -47,12 +47,12 @@ html:has(.page--home-2027) body::-webkit-scrollbar {
   box-sizing: border-box;
 }
 
-/* Inset rule — same side padding as the header content */
+/* Full-width rule: meets the screen edges like the grid below */
 .site-header::after {
   content: "";
   position: absolute;
-  left: var(--home-page-inset);
-  right: var(--home-page-inset);
+  left: 0;
+  right: 0;
   bottom: 0;
   height: 0.0625rem;
   background: transparent;
@@ -517,7 +517,7 @@ html[data-theme="dark"] .home-brand-fly img {
 /* —— Feeds —— */
 .home-feeds {
   position: relative;
-  padding: 0 var(--home-page-inset);
+  padding: 0; /* grid runs edge to edge; text cells keep the inset */
   box-sizing: border-box;
   overflow: clip;
 }
@@ -1001,7 +1001,7 @@ html[data-theme="dark"] .home-brand-fly img {
 .home-about {
   position: relative;
   width: 100%;
-  padding: 0 var(--home-page-inset);
+  padding: 0; /* grid runs edge to edge; text cells keep the inset */
   box-sizing: border-box;
   background: var(--fill-bg-lvl-0);
 }
@@ -1407,7 +1407,7 @@ html[data-theme="dark"] .home-contact__email img {
   z-index: 1;
   width: 100%;
   margin-top: 0;
-  padding: 0 var(--home-page-inset);
+  padding: 0; /* grid runs edge to edge; text cells keep the inset */
   box-sizing: border-box;
   background: var(--fill-bg-lvl-0);
 }
@@ -2359,5 +2359,57 @@ body.is-post-open {
     grid-column: 1 / -1;
     padding-block: 1rem;
     border-top: 0.0625rem solid var(--home-feed-divider);
+  }
+}
+
+/* Snaps open the image/video preview on click (initSnapTap + cursor.js) */
+.snap-card {
+  cursor: zoom-in;
+}
+
+.snap-card__info {
+  cursor: default;
+}
+
+/* —— Edge-to-edge grid: page containers have no side padding; only the cells on
+   the page edges carry the side inset, so text sits where it did before —— */
+.home-feeds__labels .home-feeds__label:first-child {
+  padding-left: var(--home-page-inset);
+}
+
+/* The About video runs to the page edge; only the text carries the inset.
+   Top space before the text is 2x the old 0.5rem */
+.home-about__story {
+  padding: 1rem 0.5rem 0 var(--home-page-inset);
+}
+
+.home-about__experience {
+  padding-right: var(--home-page-inset);
+}
+
+.home-contact__email-col {
+  padding-left: var(--home-page-inset);
+}
+
+.home-contact__closing {
+  padding-right: calc(0.25rem + var(--home-page-inset));
+}
+
+@media (max-width: 48rem) {
+  /* Mobile stacks every cell full width, so text blocks carry the inset on both sides */
+  .home-section-bar,
+  .home-section-title,
+  .case-row__title-row,
+  .case-row__tags,
+  .case-row__desc,
+  .home-about__story,
+  .home-about__experience,
+  .home-experience__item {
+    padding-inline: var(--home-page-inset);
+  }
+
+  .snap-card__info,
+  .post-row__copy {
+    padding-right: var(--home-page-inset);
   }
 }
