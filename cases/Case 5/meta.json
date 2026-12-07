@@ -21,6 +21,9 @@
     "team": "Solo designer",
     "duration": "3 months to a launch-ready version"
   },
+  "impact": [
+    { "value": "3", "label": "Months to a launch-ready version" }
+  ],
   "sections": [
     {
       "id": "discovery-to-order",

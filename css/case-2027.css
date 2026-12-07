@@ -300,6 +300,45 @@ html:not([data-theme="dark"]) .page--case-2027 .safari-chrome-bg {
   color: var(--text-neutral-primary);
 }
 
+/* Impact: one box, cells split by the site's 1px divider */
+.case-2027__impact {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 0.0625rem solid var(--home-feed-divider);
+}
+
+.case-2027__impact-item {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 1rem;
+}
+
+.case-2027__impact-item + .case-2027__impact-item {
+  border-left: 0.0625rem solid var(--home-feed-divider);
+}
+
+.case-2027__impact-value {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-heading);
+  font-weight: 900;
+  font-size: 2.5rem;
+  line-height: 1;
+  color: var(--text-neutral-primary);
+  white-space: nowrap;
+}
+
+.case-2027__impact-label {
+  margin: 0;
+  font-family: var(--font-2);
+  font-weight: 500;
+  font-size: var(--font-size-text-caption);
+  line-height: var(--line-height-text-caption);
+  letter-spacing: var(--letter-spacing-text-caption);
+  color: var(--text-neutral-primary);
+}
+
 .case-2027__rows {
   display: flex;
   flex-direction: column;

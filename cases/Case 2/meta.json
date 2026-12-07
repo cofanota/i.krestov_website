@@ -30,7 +30,6 @@
   "score": {
     "label": "Project results",
     "slides": [
-      { "value": "8→6", "label": "Months to MVP, planned vs actual" },
       {
         "type": "award",
         "label": "Behance UI Selection",
@@ -44,6 +43,10 @@
     "label": "Behance",
     "url": "https://www.behance.net/gallery/88998169/svoj-krug-ot-SBI-Bank"
   },
+  "impact": [
+    { "value": "8→6", "label": "Months to release both apps" },
+    { "value": "+23%", "label": "Audience growth after launch" }
+  ],
   "sections": [
     {
       "id": "two-apps",

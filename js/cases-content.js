@@ -669,6 +669,32 @@
     );
   }
 
+  function renderImpact(items) {
+    if (!items || !items.length) {
+      return "";
+    }
+
+    return (
+      '<section class="case-2027__section reveal" id="impact">' +
+      '<h2 class="case-2027__section-title">Impact</h2>' +
+      '<ul class="case-2027__impact">' +
+      items
+        .map(function (item) {
+          return (
+            '<li class="case-2027__impact-item">' +
+            '<p class="case-2027__impact-value">' +
+            escapeHtml(item.value || "") +
+            "</p>" +
+            '<p class="case-2027__impact-label">' +
+            escapeHtml(item.label || "") +
+            "</p></li>"
+          );
+        })
+        .join("") +
+      "</ul></section>"
+    );
+  }
+
   function renderRailMedia(entry, kind, eager) {
     var src = mediaSrc(entry);
     if (!src) {
@@ -1036,7 +1062,7 @@
       escapeHtml(caseMeta.duration || "") +
       "</dd></div></dl>";
 
-    var storySections = "";
+    var storySections = renderImpact(meta.impact);
     if (meta.story && meta.story.parts && meta.story.parts.length) {
       storySections += renderCase2027Section(
         "story",

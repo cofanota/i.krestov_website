@@ -24,6 +24,10 @@
     "label": "Behance",
     "url": "https://www.behance.net/gallery/178295625/edstore-microlearning-app"
   },
+  "impact": [
+    { "value": "500+", "label": "Early users surveyed" },
+    { "value": "85%", "label": "Of started lessons completed" }
+  ],
   "sections": [
     {
       "id": "web-to-mobile",

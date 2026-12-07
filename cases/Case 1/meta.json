@@ -24,7 +24,6 @@
   "score": {
     "label": "Project results",
     "slides": [
-      { "value": "8.5/10", "label": "Merchant rating" },
       { "value": "12→6", "label": "Months to MVP, planned vs delivered" },
       { "value": "1000+", "label": "Screens" },
       {
@@ -54,6 +53,10 @@
     { "id": "marketplace", "label": "Payments first, marketplace ready" },
     { "id": "product", "label": "One product instead of a copy per size and color" },
     { "id": "design-system", "label": "Six designers, three platforms, one system" }
+  ],
+  "impact": [
+    { "value": "8.5/10", "label": "Merchant rating" },
+    { "value": "5→1", "label": "Days from merchant sign-up to live shop" }
   ],
   "sections": [
     {

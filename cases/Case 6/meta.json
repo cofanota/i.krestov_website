@@ -20,10 +20,6 @@
     "team": "2 designers",
     "duration": "6 months"
   },
-  "score": {
-    "value": "−30%",
-    "label": "Support tickets, reported by the client"
-  },
   "story": {
     "media": {
       "type": "web",
@@ -36,6 +32,10 @@
       ]
     }
   },
+  "impact": [
+    { "value": "−30%", "label": "Support tickets" },
+    { "value": "5→1", "label": "Minutes for a moderator to respond, on average" }
+  ],
   "sections": [
     {
       "id": "courses-and-sessions",
