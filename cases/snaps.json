@@ -1,5 +1,18 @@
 [
   {
+    "id": "cohand",
+    "title": "cohand – custom typeface",
+    "tags": ["Typeface"],
+    "href": "/cohand/",
+    "cta": "Try it",
+    "media": {
+      "type": "text",
+      "text": "cohand",
+      "back": "FONT"
+    },
+    "layout": "wide"
+  },
+  {
     "id": "donation",
     "title": "Donations inside a banking app",
     "tags": ["B2C", "Fintech", "App"],

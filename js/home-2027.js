@@ -605,15 +605,22 @@
         escapeHtml(item.cta || "Visit site") +
         '</span><span class="snap-card__visit-icon" aria-hidden="true"></span></a>'
       : "";
+    /* A text snap is live type, not a picture: the whole card links to its page */
+    var isText = !!item.media && item.media.type === "text";
     return (
       '<article class="snap-card ' +
       snapLayoutClass(item, index) +
+      (isText ? " snap-card--text" : "") +
       '"' +
       snapRatioStyle(item) +
       ">" +
-      '<div class="snap-card__media">' +
-      mediaHtml(item.media, "") +
-      "</div>" +
+      (isText
+        ? '<a class="snap-card__media" href="' + escapeHtml(item.href) + '">' +
+          (item.media.back
+            ? '<span class="snap-card__back" aria-hidden="true">' + escapeHtml(item.media.back) + "</span>"
+            : "") +
+          "<span>" + escapeHtml(item.media.text) + "</span></a>"
+        : '<div class="snap-card__media">' + mediaHtml(item.media, "") + "</div>") +
       '<div class="snap-card__info"><p class="snap-card__title">' +
       escapeHtml(item.title) +
       "</p>" +
@@ -640,7 +647,8 @@
         }
       }
       if (!card || !window.ImageLightbox || !window.ImageLightbox.openGallery) return;
-      var cards = qsa(".snap-card", card.parentElement);
+      if (card.classList.contains("snap-card--text")) return;
+      var cards = qsa(".snap-card:not(.snap-card--text)", card.parentElement);
       window.ImageLightbox.openGallery(cards, cards.indexOf(card));
     });
   }

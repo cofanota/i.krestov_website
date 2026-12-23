@@ -2371,6 +2371,34 @@ body.is-post-open {
   cursor: default;
 }
 
+/* Live type instead of a picture; links to its own page */
+.snap-card--text {
+  container-type: inline-size;
+  background-color: var(--fill-bg-lvl-1);
+  cursor: pointer;
+}
+
+.snap-card--text .snap-card__media {
+  display: grid;
+  place-items: center;
+  font-family: var(--font-hand);
+  font-size: 25cqi;
+  font-feature-settings: "calt" 0; /* the font's auto-alternates swap in an open "a" here */
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--text-neutral-primary);
+}
+
+/* Name and background word share one cell, the name on top */
+.snap-card--text .snap-card__media > span {
+  grid-area: 1 / 1;
+}
+
+.snap-card--text .snap-card__back {
+  font-size: 45cqi;
+  color: var(--action-orange-base);
+}
+
 /* —— Edge-to-edge grid: page containers have no side padding; only the cells on
    the page edges carry the side inset, so text sits where it did before —— */
 .home-feeds__labels .home-feeds__label:first-child {
