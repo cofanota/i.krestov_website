@@ -37,4 +37,45 @@
   });
   form.addEventListener("submit", function (event) { event.preventDefault(); });
   apply();
+
+  /* Bad words: mask while typing, and the word at the caret after a short pause */
+  var pause;
+
+  function clean(final) {
+    clearTimeout(pause);
+    sample.normalize();
+    var walker = document.createTreeWalker(sample, NodeFilter.SHOW_TEXT);
+    var nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+
+    var selection = window.getSelection();
+    var anchor = selection.anchorNode, anchorAt = selection.anchorOffset;
+    var focus = selection.focusNode, focusAt = selection.focusOffset;
+    var text = "", caret = -1;
+    nodes.forEach(function (node, i) {
+      if (i) text += "\n";
+      if (!final && node === focus) caret = text.length + focusAt;
+      text += node.data;
+    });
+
+    var masked = window.maskWords(text, caret);
+    if (masked !== text) {
+      var at = 0;
+      nodes.forEach(function (node) {
+        var next = masked.substr(at, node.length);
+        at += node.length + 1;
+        if (next !== node.data) node.data = next;
+      });
+      if (sample.contains(focus)) selection.setBaseAndExtent(anchor, anchorAt, focus, focusAt);
+    }
+    if (!final) pause = setTimeout(clean, 600, true);
+  }
+
+  sample.addEventListener("input", function (event) {
+    if (!event.isComposing) return clean(false);
+    clearTimeout(pause);
+    pause = setTimeout(clean, 600, true);
+  });
+  sample.addEventListener("compositionend", function () { clean(false); });
+  sample.addEventListener("blur", function () { clean(true); });
 })();
