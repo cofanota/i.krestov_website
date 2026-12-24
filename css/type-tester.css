@@ -2,30 +2,40 @@
 .type-tester {
   --tester-line: 0.0625rem solid var(--home-feed-divider);
   display: flex;
+  flex: 1 0 auto;
   flex-direction: column;
-  min-height: calc(100vh - var(--home-header-height));
-  min-height: calc(100dvh - var(--home-header-height));
+  width: 100%;
+}
+
+/* The page fills the screen whatever the header height, so the hint sits at the bottom */
+body:has(.type-tester),
+body:has(.type-tester) .page-main {
+  display: flex;
+  flex-direction: column;
+}
+
+body:has(.type-tester) {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+body:has(.type-tester) .page-main {
+  flex: 1 0 auto;
 }
 
 .type-tester__head {
+  /* Same spacing as the case intro: Back, then the title */
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 1rem var(--home-page-inset);
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 2rem var(--home-page-inset);
   border-bottom: var(--tester-line);
 }
 
-.type-tester__title,
 .type-tester__controls {
-  margin: 0;
   font-family: var(--font-2);
   font-size: var(--font-size-action-secondary);
   line-height: var(--line-height-action-secondary);
-}
-
-.type-tester__title {
-  font-weight: 700;
 }
 
 .type-tester__controls {
@@ -205,6 +215,16 @@
   cursor: text;
 }
 
+.type-tester__hint {
+  padding: 0 var(--home-page-inset) 1rem;
+  text-align: center;
+  font-family: var(--font-2);
+  font-size: var(--font-size-text-caption);
+  line-height: var(--line-height-text-caption);
+  letter-spacing: var(--letter-spacing-text-caption);
+  color: var(--text-neutral-secondary);
+}
+
 .type-tester__sample[data-style="open"] {
   font-family: var(--font-hand-open);
 }
@@ -232,7 +252,17 @@
   }
 }
 
+@media (min-width: 87.5rem) {
+  .type-tester__head {
+    padding-top: 3.125rem;
+  }
+}
+
 @media (max-width: 48rem) {
+  .type-tester__head {
+    padding-block: 1.5rem;
+  }
+
   .type-tester__controls {
     grid-template-columns: minmax(0, 1fr);
   }

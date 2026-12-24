@@ -1033,6 +1033,30 @@
     );
   }
 
+  // Same contact row as the Home footer, without the desk picture
+  function renderContactLine() {
+    var mail = "ivan.krestov.21@gmail.com";
+    return (
+      '<div class="folio-contact-scene case-2027__contact-scene"><div class="home-contact">' +
+      '<div class="home-contact__grid">' +
+      '<div class="home-contact__email-col">' +
+      '<a class="home-contact__email" href="mailto:' + mail + '"><span>' + mail + "</span>" +
+      '<img src="/assets/images/arrow-right.svg" alt="" width="48" height="48"></a></div>' +
+      '<div class="home-contact__links">' +
+      '<a class="home-contact__link home-contact__link--email" href="mailto:' + mail + '">' +
+      '<span class="home-contact__link-label">' + mail + "</span>" +
+      '<span class="home-contact__link-icon home-contact__link-icon--email" aria-hidden="true"></span></a>' +
+      '<a class="home-contact__link" href="https://www.linkedin.com/in/cofanota/" target="_blank" rel="noopener noreferrer">' +
+      '<span class="home-contact__link-label">Linkedin</span>' +
+      '<span class="home-contact__link-icon home-contact__link-icon--linkedin" aria-hidden="true"></span></a>' +
+      '<a class="home-contact__link" href="https://t.me/ivancross" target="_blank" rel="noopener noreferrer">' +
+      '<span class="home-contact__link-label">Telegram</span>' +
+      '<span class="home-contact__link-icon home-contact__link-icon--send" aria-hidden="true"></span></a>' +
+      '<p class="home-contact__closing">Open to full-time<br>Staff and Lead roles</p>' +
+      "</div></div></div></div>"
+    );
+  }
+
   function renderCaseDetailSplit(meta) {
     var hero = meta.hero || {};
     var caseMeta = meta.meta || {};
@@ -1118,7 +1142,8 @@
       storySections +
       "</div>" +
       railHtml +
-      "</div>"
+      "</div>" +
+      renderContactLine()
     );
   }
 

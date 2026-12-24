@@ -1,6 +1,7 @@
 /* Case page 2027 — Figma 15010:16418 three-column layout */
 
 .page--case-2027 {
+  --home-split-columns: minmax(0, 1fr) minmax(0, 1.15fr); /* contact row, same as Home */
   --case-intro-width: 24.875rem;
   --case-rail-width: 19.4375rem;
   background: var(--fill-bg-lvl-0);
