@@ -667,6 +667,9 @@
 
   function coverFromCase(meta) {
     var hero = meta.hero || {};
+    if (meta.list && meta.list.cover) {
+      return { type: "image", src: meta.list.cover };
+    }
     if (hero.leadCover) {
       return { type: "image", src: hero.leadCover, srcset: coverSrcset(hero.leadCover, hero.coverWidths) };
     }

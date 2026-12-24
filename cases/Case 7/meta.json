@@ -1,0 +1,118 @@
+{
+  "slug": "ux-benchmarking",
+  "nodeId": "case-ux-benchmarking",
+  "title": "UX Benchmarking",
+  "layout": "split",
+  "list": {
+    "title": "UX Benchmarking",
+    "description": "A method to rank products by UX",
+    "tags": [
+      "Research",
+      "Method",
+      "Fintech",
+      "Logistics",
+      "B2B"
+    ],
+    "cover": "/cases/Case%207/cover-matrix.webp"
+  },
+  "hero": {
+    "leadCover": "/cases/Case%207/cover-matrix-wide.webp",
+    "title": "UX Benchmarking",
+    "description": "Surveys and interviews tell you what people think of a product’s offer, not where its interface fails. I built a method that finds those failures by comparing the same scenarios across competing products and scoring them.",
+    "labels": [
+      "Research",
+      "Method",
+      "Fintech",
+      "Logistics",
+      "B2B"
+    ],
+    "coverWidth": 2410,
+    "coverHeight": 643,
+    "coverStatic": true
+  },
+  "meta": {
+    "role": "Led the research team and designed the method",
+    "scope": "Metrics definition → Matrix framework → Expert review process → Data validation → Launch and support",
+    "team": "2 product designers, 2 UX researchers",
+    "duration": "2 months"
+  },
+  "impact": [
+    {
+      "value": "2.5mo→3wk",
+      "label": "Discovery time, on average",
+      "stack": true
+    },
+    {
+      "value": "7",
+      "label": "Client projects, plus in-house use"
+    },
+    {
+      "value": "3",
+      "label": "Years of a public bank rating built on it"
+    }
+  ],
+  "sections": [
+    {
+      "id": "why-surveys-were-not-enough",
+      "menuLabel": "Why surveys weren’t enough",
+      "title": "Why surveys weren’t enough",
+      "beats": [
+        {
+          "text": "My team at Recon took on consulting work, and surveys and UX interviews kept pointing at the offer or technical issues, with few insights about the interface itself. Qualitative research was also slow and expensive."
+        },
+        {
+          "text": "The goal was to cut the time and cost of early discovery and make interface analysis systematic, so product teams get clear, actionable findings."
+        }
+      ]
+    },
+    {
+      "id": "one-scenario-many-products",
+      "menuLabel": "One scenario, many products",
+      "title": "One scenario, many products",
+      "beats": [
+        {
+          "text": "The method builds on Nielsen Norman Group’s work on evaluating usability, and I used it for banking and logistics products. It is a Scenario × Company matrix. Each scenario, such as topping up a phone, is laid out screen by screen in a row, and each competing product gets a row below. The last row collects the best practices."
+        },
+        {
+          "text": "A project starts with up to 10 companies and 10 base scenarios, then grows three scenarios at a time. Every finding is pinned to a screen and marked as a blocker, an error, or a solution worth copying."
+        }
+      ]
+    },
+    {
+      "id": "scores",
+      "menuLabel": "From opinions to scores",
+      "title": "From opinions to scores",
+      "beats": [
+        {
+          "text": "Expert review is subjective, so one person never scores alone. At least three specialists review each scenario, and the average becomes the score."
+        },
+        {
+          "text": "Each scenario is scored on six weighted metrics: responsiveness, content, speed, completeness, consistency and focus. The weighted total shows how strong a scenario is and how it compares with competitors. Comments must explain the consequence, not just state a fact. “You can enter the weight” says nothing. “Entering the weight lets people choose a better rate” explains why it matters."
+        }
+      ]
+    },
+    {
+      "id": "phone-top-up",
+      "menuLabel": "What one scenario shows: phone top-up",
+      "title": "What one scenario shows: phone top-up",
+      "beats": [
+        {
+          "text": "In one bank’s app, the top-up section was below the fold, under a name people don’t look for, and the flow started with a separate operator screen. Most competitors detect the operator automatically."
+        },
+        {
+          "text": "The contact search didn’t hint that you could search by name. The confirmation screen repeated the previous one, and the fee was its least visible part. The recommendations were to rename the entry point, drop the operator step, show frequent contacts first and calculate the fee as people type, which removes a whole screen."
+        }
+      ]
+    },
+    {
+      "id": "what-changed",
+      "menuLabel": "What changed for teams and banks",
+      "title": "What changed for teams and banks",
+      "beats": [
+        {
+          "text": "Over three years of the public rating, about half of the banks fixed the navigation and copywriting problems we pointed out. Product owners in client teams valued getting recommendations instead of raw observations. Designers started looking at their own work with the same metrics they used on others."
+        }
+      ]
+    }
+  ]
+}

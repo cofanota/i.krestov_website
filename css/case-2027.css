@@ -328,6 +328,16 @@ html:not([data-theme="dark"]) .page--case-2027 .safari-chrome-bg {
   gap: 0.25rem;
 }
 
+.case-2027__impact-item--stack {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+}
+
+.case-2027__impact-item--stack .case-2027__impact-value {
+  flex: 0 0 auto;
+}
+
 .case-2027__impact-value {
   flex: 0 0 9.875rem;
   margin: 0;
@@ -859,6 +869,24 @@ video.case-2027__cover-media {
       var(--case-intro-width)
       var(--case-story-max)
       minmax(var(--case-rail-width), 1fr);
+  }
+}
+
+/* A case without a gallery: two columns, readable line length */
+@media (min-width: 87.5rem) {
+  .case-2027--no-rail {
+    grid-template-columns: var(--case-intro-width) minmax(0, 1fr);
+    grid-template-areas:
+      "cover cover"
+      "intro story";
+  }
+
+  .case-2027--no-rail .case-2027__story {
+    border-right: 0;
+  }
+
+  .case-2027--no-rail :is(.case-2027__text, .case-2027__description, .case-2027__impact) {
+    max-width: 46rem;
   }
 }
 

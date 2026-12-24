@@ -681,7 +681,9 @@
       items
         .map(function (item) {
           return (
-            '<li class="case-2027__impact-item">' +
+            '<li class="case-2027__impact-item' +
+            (item.stack ? " case-2027__impact-item--stack" : "") +
+            '">' +
             '<p class="case-2027__impact-value">' +
             escapeHtml(item.value || "") +
             "</p>" +
@@ -1000,15 +1002,21 @@
         src,
         hero.coverWidths,
         "case-2027__cover-media",
-        'alt="" width="4800" height="1280" decoding="async" fetchpriority="high"'
+        'alt="" width="' +
+          (hero.coverWidth || 4800) +
+          '" height="' +
+          (hero.coverHeight || 1280) +
+          '" decoding="async" fetchpriority="high"'
       );
     }
 
     return (
-      '<figure class="case-2027__cover case-split__zoom reveal">' +
-      media +
-      renderScaleButton() +
-      "</figure>"
+      (hero.coverStatic
+        ? '<figure class="case-2027__cover reveal">' + media + "</figure>"
+        : '<figure class="case-2027__cover case-split__zoom reveal">' +
+          media +
+          renderScaleButton() +
+          "</figure>")
     );
   }
 
@@ -1079,8 +1087,12 @@
       })
       .join("");
 
+    var railHtml = renderRail(meta);
+
     return (
-      '<div class="case-2027">' +
+      '<div class="case-2027' +
+      (railHtml ? "" : " case-2027--no-rail") +
+      '">' +
       renderCaseCover(hero) +
       '<div class="case-2027__intro">' +
       '<div class="case-2027__intro-top">' +
@@ -1105,7 +1117,7 @@
         : "") +
       storySections +
       "</div>" +
-      renderRail(meta) +
+      railHtml +
       "</div>"
     );
   }

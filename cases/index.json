@@ -40,5 +40,12 @@
     "nodeId": "case-sayme",
     "folder": "Case 5",
     "title": "Sayme"
+  },
+  {
+    "slug": "ux-benchmarking",
+    "path": "UX-Benchmarking",
+    "nodeId": "case-ux-benchmarking",
+    "folder": "Case 7",
+    "title": "UX Benchmarking"
   }
 ]

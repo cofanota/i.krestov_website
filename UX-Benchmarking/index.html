@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#eae7e4">
+  <script>
+    (function () {
+      var base = "/";
+      window.SITE_BASE_PATH = base;
+      document.write('<base href="' + base + '">');
+    })();
+  </script>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/assets/images/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/images/favicon.png">
+  <meta property="og:image" content="https://www.cofanota.com/assets/images/link-preview.png?v=20261207">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://www.cofanota.com/assets/images/link-preview.png?v=20261207">
+
+  <title>UX Benchmarking, a method to rank products by UX — Ivan Krestov</title>
+  <meta name="description" content="Case study: a UX benchmarking method that scores competing products on six weighted metrics. Discovery time cut from 2.5 months to 3 weeks, used on 7 client projects.">
+  <link rel="canonical" href="https://www.cofanota.com/UX-Benchmarking/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ivan Krestov">
+  <meta property="og:url" content="https://www.cofanota.com/UX-Benchmarking/">
+  <meta property="og:title" content="UX Benchmarking, a method to rank products by UX — Ivan Krestov">
+  <meta property="og:description" content="Case study: a UX benchmarking method that scores competing products on six weighted metrics. Discovery time cut from 2.5 months to 3 weeks, used on 7 client projects.">
+  <meta property="og:image:width" content="2400">
+  <meta property="og:image:height" content="1260">
+  <meta name="twitter:title" content="UX Benchmarking, a method to rank products by UX — Ivan Krestov">
+  <meta name="twitter:description" content="Case study: a UX benchmarking method that scores competing products on six weighted metrics. Discovery time cut from 2.5 months to 3 weeks, used on 7 client projects.">
+  <script>
+    (function () {
+      var stored;
+      try {
+        stored = localStorage.getItem("theme");
+      } catch (error) {
+        stored = null;
+      }
+      var theme =
+        stored === "light" || stored === "dark"
+          ? stored
+          : window.matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light";
+      var root = document.documentElement;
+      var color = theme === "dark" ? "#100f0f" : "#eae7e4";
+      root.setAttribute("data-theme", theme);
+      root.style.colorScheme = theme;
+      root.style.backgroundColor = color;
+      var schemeMeta = document.querySelector('meta[name="color-scheme"]');
+      if (schemeMeta) {
+        schemeMeta.setAttribute("content", theme);
+      }
+      var themeColor = document.querySelector('meta[name="theme-color"]');
+      if (themeColor) {
+        themeColor.remove();
+      }
+      themeColor = document.createElement("meta");
+      themeColor.setAttribute("name", "theme-color");
+      themeColor.setAttribute("content", color);
+      document.head.appendChild(themeColor);
+    })();
+  </script>
+  <script>
+    (function () {
+      try {
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          document.documentElement.classList.add("js-reveal");
+        }
+      } catch (error) {}
+    })();
+  </script>
+  <script src="/js/background-perf.js?v=20261207pub"></script>
+  <link rel="stylesheet" href="/css/tokens.css?v=20261207pub">
+  <link rel="stylesheet" href="/css/fonts.css?v=20261207pub">
+  <link rel="stylesheet" href="/css/base.css?v=20261207pub">
+  <link rel="stylesheet" href="/css/home-2027.css?v=20261207desk">
+  <link rel="stylesheet" href="/css/case-2027.css?v=20261224static">
+  <link rel="stylesheet" href="/css/cursor.css?v=20261207pub">
+</head>
+<body class="page page--case-2027" data-page="case">
+
+  <header class="site-header" data-site-header>
+    <nav class="site-header__nav" aria-label="Primary">
+      <a class="site-header__link" href="/">home</a>
+      <span class="site-header__link-inert" aria-disabled="true">product</span>
+      <span class="site-header__link-inert" aria-disabled="true">graphic</span>
+      <span class="site-header__link-inert" aria-disabled="true">art</span>
+      <a class="site-header__link" href="/#about">about</a>
+    </nav>
+
+    <div class="site-header__brand" data-brand-slot>
+      <a href="/" aria-label="cofanota home">
+        <img
+          class="site-header__brand-img"
+          src="/assets/brand/cofanota.svg"
+          alt=""
+          width="168"
+          height="30"
+        >
+      </a>
+    </div>
+
+    <div class="site-header__actions">
+      <div class="theme-switch site-header__theme" role="group" aria-label="Theme" data-theme-desktop>
+        <button
+          type="button"
+          class="theme-switch__segment is-active"
+          data-theme-value="light"
+          aria-pressed="true"
+          aria-label="Light theme"
+        >
+          <svg class="theme-switch__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12.8998 6.44641C13.7818 6.58822 14.5949 6.93586 15.2893 7.43738L17.7283 4.99951L19.0005 6.27283L16.5615 8.70959C17.0635 9.40426 17.4106 10.2177 17.5525 11.1002H21V12.8998H17.5525C17.4106 13.782 17.0632 14.5948 16.5615 15.2893L19.0005 17.7283L17.7283 19.0005L15.2893 16.5615C14.5948 17.0632 13.782 17.4106 12.8998 17.5525V21H11.1002V17.5525C10.2177 17.4106 9.40426 17.0635 8.70959 16.5615L6.27173 19.0005L4.99951 17.7272L7.43738 15.2893C6.9359 14.5949 6.58933 13.7818 6.44751 12.8998H3V11.1002H6.44751C6.58938 10.2179 6.93561 9.40415 7.43738 8.70959L4.99951 6.27173L6.27173 4.99951L8.70959 7.43738C9.40419 6.93558 10.2179 6.58826 11.1002 6.44641V3H12.8998V6.44641ZM12 8.17456C9.88751 8.17456 8.17456 9.88751 8.17456 12C8.17456 14.1125 9.88751 15.8254 12 15.8254C14.1125 15.8254 15.8254 14.1125 15.8254 12C15.8254 9.88751 14.1125 8.17456 12 8.17456Z" fill="currentColor"/>
+          </svg>
+        </button>
+        <button
+          type="button"
+          class="theme-switch__segment"
+          data-theme-value="dark"
+          aria-pressed="false"
+          aria-label="Dark theme"
+        >
+          <svg class="theme-switch__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <path d="M13.3183 4.5C14.9252 4.5 16.4132 5.00672 17.6337 5.86719L17.1962 6.74316C16.5739 6.50591 15.899 6.375 15.1933 6.375C12.0867 6.375 9.56831 8.8934 9.56831 12C9.56831 15.1066 12.0867 17.625 15.1933 17.625C15.8991 17.625 16.5738 17.4932 17.1962 17.2559L17.6337 18.1318C16.4131 18.9925 14.9254 19.5 13.3183 19.5C9.17617 19.5 5.81831 16.1421 5.81831 12C5.81831 7.85786 9.17617 4.5 13.3183 4.5Z" fill="currentColor"/>
+          </svg>
+        </button>
+      </div>
+      <button
+        type="button"
+        class="btn-icon site-header__menu"
+        data-menu-toggle
+        aria-expanded="false"
+        aria-controls="mobile-nav-panel"
+        aria-label="Open menu"
+      >
+        <img src="/assets/brand/menu.svg" alt="" width="24" height="24">
+      </button>
+      <a class="btn-contact" href="/#contact">
+        <span class="btn-contact__label">Contact</span>
+        <span class="btn-contact__icon" aria-hidden="true"></span>
+      </a>
+    </div>
+
+    <div class="site-header__panel" id="mobile-nav-panel" data-menu-panel>
+      <a class="site-header__link" href="/">
+        home
+        <img class="site-header__panel-arrow" src="/assets/brand/link-arrow.svg" alt="" width="10" height="10">
+      </a>
+      <a class="site-header__link" href="/#about">
+        about
+        <img class="site-header__panel-arrow" src="/assets/brand/link-arrow.svg" alt="" width="10" height="10">
+      </a>
+      <a class="site-header__link" href="/#contact">
+        contact
+        <img class="site-header__panel-arrow" src="/assets/brand/link-arrow.svg" alt="" width="10" height="10">
+      </a>
+      <div class="site-header__panel-row">
+        <div class="theme-switch site-header__theme site-header__theme--panel" role="group" aria-label="Theme" data-theme-mobile>
+        <button
+          type="button"
+          class="theme-switch__segment is-active"
+          data-theme-value="light"
+          aria-pressed="true"
+          aria-label="Light theme"
+        >
+          <svg class="theme-switch__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12.8998 6.44641C13.7818 6.58822 14.5949 6.93586 15.2893 7.43738L17.7283 4.99951L19.0005 6.27283L16.5615 8.70959C17.0635 9.40426 17.4106 10.2177 17.5525 11.1002H21V12.8998H17.5525C17.4106 13.782 17.0632 14.5948 16.5615 15.2893L19.0005 17.7283L17.7283 19.0005L15.2893 16.5615C14.5948 17.0632 13.782 17.4106 12.8998 17.5525V21H11.1002V17.5525C10.2177 17.4106 9.40426 17.0635 8.70959 16.5615L6.27173 19.0005L4.99951 17.7272L7.43738 15.2893C6.9359 14.5949 6.58933 13.7818 6.44751 12.8998H3V11.1002H6.44751C6.58938 10.2179 6.93561 9.40415 7.43738 8.70959L4.99951 6.27173L6.27173 4.99951L8.70959 7.43738C9.40419 6.93558 10.2179 6.58826 11.1002 6.44641V3H12.8998V6.44641ZM12 8.17456C9.88751 8.17456 8.17456 9.88751 8.17456 12C8.17456 14.1125 9.88751 15.8254 12 15.8254C14.1125 15.8254 15.8254 14.1125 15.8254 12C15.8254 9.88751 14.1125 8.17456 12 8.17456Z" fill="currentColor"/>
+          </svg>
+        </button>
+        <button
+          type="button"
+          class="theme-switch__segment"
+          data-theme-value="dark"
+          aria-pressed="false"
+          aria-label="Dark theme"
+        >
+          <svg class="theme-switch__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <path d="M13.3183 4.5C14.9252 4.5 16.4132 5.00672 17.6337 5.86719L17.1962 6.74316C16.5739 6.50591 15.899 6.375 15.1933 6.375C12.0867 6.375 9.56831 8.8934 9.56831 12C9.56831 15.1066 12.0867 17.625 15.1933 17.625C15.8991 17.625 16.5738 17.4932 17.1962 17.2559L17.6337 18.1318C16.4131 18.9925 14.9254 19.5 13.3183 19.5C9.17617 19.5 5.81831 16.1421 5.81831 12C5.81831 7.85786 9.17617 4.5 13.3183 4.5Z" fill="currentColor"/>
+          </svg>
+        </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="card__content card__content--case-detail" data-case-slug="ux-benchmarking" aria-label="UX Benchmarking content">
+      <section class="case-detail" hidden></section>
+    </div>
+  </main>
+
+  <script src="/js/theme.js?v=20261207reveal"></script>
+  <script src="/js/home-2027.js?v=20261207desk"></script>
+  <script src="/js/about-media.js?v=20261207pub"></script>
+  <script src="/js/cases-content.js?v=20261224static"></script>
+  <script src="/js/reveal.js?v=20261207autotext"></script>
+  <script src="/js/cursor.js?v=20261207pub"></script>
+</body>
+</html>
